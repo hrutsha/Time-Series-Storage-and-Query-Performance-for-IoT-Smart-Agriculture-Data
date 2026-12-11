@@ -7,7 +7,7 @@
 | R2. Research accuracy (ingest×3, equivalence, charts) | COMPLETED |
 | R3. Documentation corrections | COMPLETED |
 | R4. Final verification + Streamlit :8501 | COMPLETED |
-| R5. Git checkpoint | IN_PROGRESS |
+| R5. Git checkpoint | COMPLETED |
 | Academic deliverables (proposal/papers/report) | PENDING (student) |
 
 ## History

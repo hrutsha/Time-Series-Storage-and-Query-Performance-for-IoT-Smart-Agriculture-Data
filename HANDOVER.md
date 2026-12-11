@@ -25,4 +25,5 @@ Final refinement verified: dashboard, research accuracy (3 ingest reps + query e
 Open http://localhost:8501 and draft academic write-up from `results/findings.md`.
 
 ## Latest local Git checkpoint
-Pending this refinement commit (see `git log -1` after checkpoint).
+- `770d44b` — Refine dashboard, 3x ingest reps, Influx query equivalence, and docs.
+- Prior: `78262d2`, `0bb673e`, `516990b`
