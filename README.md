@@ -5,11 +5,11 @@ CSE311 Team 7 — Time-Series Storage and Query Performance for IoT Smart Agricu
 Compares **PostgreSQL 16**, **TimescaleDB (PG16)**, and **InfluxDB 2.x** on identical synthetic sensor readings.
 
 ## Prerequisites
-- Docker Desktop + Compose
+- Windows with Docker Desktop + Compose
 - Python 3.13+
 - Project path: `D:\AgroTimeDB`
 
-## Setup
+## Setup (PowerShell)
 
 ```powershell
 cd D:\AgroTimeDB
@@ -18,18 +18,19 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 docker compose --env-file .env up -d
-docker compose ps
+docker compose --env-file .env ps
 ```
 
-Wait until `agro_postgres`, `agro_timescaledb`, and `agro_influxdb` are healthy.
+Wait until `agro_postgres`, `agro_timescaledb`, and `agro_influxdb` show **healthy**.
 
 ## Dataset
 
 ```powershell
+.\.venv\Scripts\Activate.ps1
 python generate_dataset.py --sizes 1000 10000 100000
 ```
 
-## Schema apply (also done by benchmark/smoke)
+## Apply schemas / check versions
 
 ```powershell
 python -c "import database as db; db.setup_postgres(); db.setup_timescale(); db.setup_influx(); print(db.engine_versions())"
@@ -41,36 +42,40 @@ python -c "import database as db; db.setup_postgres(); db.setup_timescale(); db.
 python smoke_test.py
 ```
 
-## Full benchmark (writes real results)
+## Benchmark
+
+Full run (writes new `results/raw/trials.csv`):
 
 ```powershell
 python benchmark.py --full
 ```
 
-Outputs:
-- `results/raw/trials.csv` — raw measurements
-- `results/summary.csv` — mean/median/stdev
-- `results/chart_*.png` — charts
-- `results/findings.md` — findings + threats to validity
-
-Smoke-only:
+Refine without wiping prior trials (append ingest reps 2–3; refresh Influx query latency after Flux fixes):
 
 ```powershell
-python benchmark.py --smoke
+python benchmark.py --refine
 ```
+
+Outputs:
+- `results/raw/trials.csv`
+- `results/summary.csv`
+- `results/chart_*.png`
+- `results/findings.md`
 
 ## Dashboard
 
 ```powershell
-streamlit run app.py
+streamlit run app.py --server.port 8501
 ```
 
+Open http://localhost:8501
+
 ## Docs
-- `docs/er_diagram.md`
-- `docs/schema_and_normalization.md`
-- `docs/methodology.md`
-- `sql/` — SQL schemas and Influx schema notes
-- `PROJECT_MASTER_PLAN.md` — primary plan
+- `docs/er_diagram.md` — ER (Mermaid)
+- `docs/schema_and_normalization.md` — schema + normalization
+- `docs/methodology.md` — method, storage scopes, measured vs assumed
+- `sql/` — SQL + Influx schema notes
+- `PROJECT_MASTER_PLAN.md` — plan
 
 ## Stop databases
 
@@ -78,4 +83,4 @@ streamlit run app.py
 docker compose --env-file .env down
 ```
 
-Do **not** delete named volumes unless explicitly authorized (`docker compose down -v`).
+Do **not** delete named volumes unless authorized (`docker compose down -v`).

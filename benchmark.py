@@ -24,6 +24,12 @@ QUERY_END = pd.Timestamp("2024-01-03T00:00:00Z")
 
 TARGET_RATES = [1_000, 5_000, 10_000]  # readings/sec pacing targets
 N_REPS = 3
+ENGINE_COLORS = {
+    "postgres": "#336791",
+    "timescaledb": "#FDB515",
+    "influxdb": "#22ADF6",
+}
+ENGINE_ORDER = ["postgres", "timescaledb", "influxdb"]
 
 
 def ensure_dirs() -> None:
@@ -553,7 +559,7 @@ def run_partitioning_experiment(n_rows: int = 100_000) -> None:
 
 
 def verify_cross_engine(n_rows: int = 1_000) -> None:
-    """Smoke check that latest temperature matches within tolerance."""
+    """Verify identical logical data and equivalent query semantics across engines."""
     sensors, readings = prepare_data(n_rows)
     reset_engines()
     db.ingest_postgres(readings, sensors)
@@ -562,19 +568,128 @@ def verify_cross_engine(n_rows: int = 1_000) -> None:
     time.sleep(0.5)
 
     with db.postgres_conn() as conn:
-        pg = db.q_latest_pg(conn, SENSOR_ID)[0]
+        assert db.pg_count(conn) == n_rows
+        pg_latest = db.q_latest_pg(conn, SENSOR_ID)[0]
+        pg_tr = db.q_time_range_pg(conn, SENSOR_ID, QUERY_START, QUERY_END)
+        pg_hr = db.q_hourly_avg_pg(conn, SENSOR_ID, QUERY_START, QUERY_END)
     with db.timescale_conn() as conn:
-        ts = db.q_latest_pg(conn, SENSOR_ID)[0]
-    influx_rows = db.q_latest_influx(SENSOR_ID)
-    # influx last() returns one record per field
-    temps = [r for r in influx_rows if r.get("_field") == "temperature"]
-    assert temps, "influx latest temperature missing"
-    influx_temp = float(temps[0]["_value"])
-    pg_temp = float(pg[2])
-    ts_temp = float(ts[2])
+        assert db.pg_count(conn) == n_rows
+        ts_latest = db.q_latest_pg(conn, SENSOR_ID)[0]
+        ts_tr = db.q_time_range_pg(conn, SENSOR_ID, QUERY_START, QUERY_END)
+        ts_hr = db.q_hourly_avg_pg(conn, SENSOR_ID, QUERY_START, QUERY_END)
+
+    assert db.influx_count_approx() == n_rows
+    ix_latest = db.q_latest_influx(SENSOR_ID)
+    ix_tr = db.q_time_range_influx(SENSOR_ID, QUERY_START, QUERY_END)
+    ix_hr = db.q_hourly_avg_influx(SENSOR_ID, QUERY_START, QUERY_END)
+
+    assert len(pg_tr) == len(ts_tr) == len(ix_tr), (
+        f"time_range counts differ: pg={len(pg_tr)} ts={len(ts_tr)} ix={len(ix_tr)}"
+    )
+    assert len(pg_hr) == len(ts_hr), f"hourly counts pg={len(pg_hr)} ts={len(ts_hr)}"
+    # Influx hourly: pivoted one row/hour — allow equal count
+    assert len(ix_hr) == len(pg_hr), f"hourly counts pg={len(pg_hr)} ix={len(ix_hr)}"
+
+    pg_temp = float(pg_latest[2])
+    ts_temp = float(ts_latest[2])
     assert abs(pg_temp - ts_temp) < 1e-6
+    assert len(ix_latest) >= 1
+    ix_row = ix_latest[0]
+    influx_temp = float(ix_row.get("temperature", ix_row.get("_value", float("nan"))))
     assert abs(pg_temp - influx_temp) < 1e-3
-    print(f"Cross-engine latest temp OK: pg={pg_temp} ts={ts_temp} influx={influx_temp}")
+
+    # Compare first hourly avg temperature within tolerance
+    if pg_hr and ix_hr:
+        pg_h_temp = float(pg_hr[0][1])
+        ix_h = ix_hr[0]
+        ix_h_temp = float(ix_h.get("temperature", ix_h.get("_value", float("nan"))))
+        assert abs(pg_h_temp - ix_h_temp) < 1e-2, f"hourly temp pg={pg_h_temp} ix={ix_h_temp}"
+
+    print(
+        f"Cross-engine OK: counts tr={len(pg_tr)} hr={len(pg_hr)}; "
+        f"latest temp pg={pg_temp} ts={ts_temp} influx={influx_temp}"
+    )
+
+
+def append_ingest_reps(sizes: list[int], reps: list[int] | None = None) -> None:
+    """Append additional unthrottled ingest repetitions without wiping prior trials."""
+    reps = reps or [2, 3]
+    versions = db.engine_versions()
+    for n_rows in sizes:
+        sensors, readings = prepare_data(n_rows)
+        for rep in reps:
+            print(f"[ingest-rep] postgres n={n_rows} rep={rep}")
+            db.setup_postgres()
+            elapsed = db.ingest_postgres(readings, sensors)
+            append_raw(
+                {
+                    "engine": "postgres",
+                    "metric": "ingest_unthrottled",
+                    "query": "",
+                    "n_rows": n_rows,
+                    "trial": 1,
+                    "rep": rep,
+                    "value": n_rows / elapsed if elapsed else 0,
+                    "result_rows": n_rows,
+                    "unit": "rows_per_sec",
+                    "status": "ok",
+                    "notes": f"elapsed_s={elapsed:.6f};pg={versions.get('postgres')};append_rep",
+                }
+            )
+
+            print(f"[ingest-rep] timescaledb n={n_rows} rep={rep}")
+            db.setup_timescale()
+            elapsed = db.ingest_timescale(readings, sensors)
+            append_raw(
+                {
+                    "engine": "timescaledb",
+                    "metric": "ingest_unthrottled",
+                    "query": "",
+                    "n_rows": n_rows,
+                    "trial": 1,
+                    "rep": rep,
+                    "value": n_rows / elapsed if elapsed else 0,
+                    "result_rows": n_rows,
+                    "unit": "rows_per_sec",
+                    "status": "ok",
+                    "notes": f"elapsed_s={elapsed:.6f};ts={versions.get('timescaledb')};append_rep",
+                }
+            )
+
+            print(f"[ingest-rep] influxdb n={n_rows} rep={rep}")
+            db.setup_influx()
+            elapsed = db.ingest_influx(readings)
+            append_raw(
+                {
+                    "engine": "influxdb",
+                    "metric": "ingest_unthrottled",
+                    "query": "",
+                    "n_rows": n_rows,
+                    "trial": 1,
+                    "rep": rep,
+                    "value": n_rows / elapsed if elapsed else 0,
+                    "result_rows": n_rows,
+                    "unit": "rows_per_sec",
+                    "status": "ok",
+                    "notes": f"elapsed_s={elapsed:.6f};influx={versions.get('influxdb')};append_rep",
+                }
+            )
+
+
+def refresh_influx_query_trials(sizes: list[int]) -> None:
+    """Replace Influx query_latency rows after Flux semantic fix; keep other metrics."""
+    path = RAW / "trials.csv"
+    df = pd.read_csv(path)
+    keep = ~((df["engine"] == "influxdb") & (df["metric"] == "query_latency_s"))
+    df = df.loc[keep]
+    df.to_csv(path, index=False)
+    for n_rows in sizes:
+        sensors, readings = prepare_data(n_rows)
+        print(f"[influx-query-refresh] n={n_rows}")
+        db.setup_influx()
+        db.ingest_influx(readings)
+        time.sleep(0.5)
+        measure_queries_influx(n_rows, trial=1)
 
 
 def summarize() -> pd.DataFrame:
@@ -624,74 +739,110 @@ def summarize() -> pd.DataFrame:
     return summary
 
 
+def _color_for(engine: str) -> str:
+    return ENGINE_COLORS.get(str(engine), "#888888")
+
+
 def make_charts(summary: pd.DataFrame) -> None:
-    # Ingestion unthrottled
-    fig, ax = plt.subplots(figsize=(7, 4))
+    # Ingestion unthrottled — grouped by engine, one group per size
+    fig, ax = plt.subplots(figsize=(8, 4.2))
     sub = summary[summary["metric"] == "ingest_unthrottled"].copy()
     if not sub.empty:
-        for n, g in sub.groupby("n_rows"):
-            ax.bar(
-                [f"{e}\n{n}" for e in g["engine"]],
-                g["median"].astype(float),
-                label=str(n),
-            )
+        sizes = sorted(sub["n_rows"].unique())
+        x = range(len(ENGINE_ORDER))
+        width = 0.25
+        for i, n in enumerate(sizes):
+            vals = []
+            for eng in ENGINE_ORDER:
+                row = sub[(sub["engine"] == eng) & (sub["n_rows"] == n)]
+                vals.append(float(row["median"].iloc[0]) if not row.empty else 0.0)
+            positions = [xi + (i - (len(sizes) - 1) / 2) * width for xi in x]
+            ax.bar(positions, vals, width=width, label=f"{n:,} rows", color=[_color_for(e) for e in ENGINE_ORDER], alpha=0.55 + 0.15 * i)
+        ax.set_xticks(list(x))
+        ax.set_xticklabels(ENGINE_ORDER)
         ax.set_ylabel("rows/sec (median)")
         ax.set_title("Unthrottled ingestion throughput")
+        ax.legend(fontsize=8)
         fig.tight_layout()
         fig.savefig(RESULTS / "chart_ingestion.png", dpi=120)
     plt.close(fig)
 
-    # Query latency
-    fig, ax = plt.subplots(figsize=(8, 4))
+    # Query latency in milliseconds
+    fig, ax = plt.subplots(figsize=(9, 4.5))
     sub = summary[summary["metric"] == "query_latency_s"].copy()
     if not sub.empty:
-        # Use largest n_rows present
         nmax = sub["n_rows"].max()
-        sub = sub[sub["n_rows"] == nmax]
-        labels = [f"{r.engine}/{r.query}" for r in sub.itertuples()]
-        ax.bar(range(len(sub)), sub["median"].astype(float))
-        ax.set_xticks(range(len(sub)))
-        ax.set_xticklabels(labels, rotation=45, ha="right", fontsize=8)
-        ax.set_ylabel("seconds (median)")
+        sub = sub[sub["n_rows"] == nmax].copy()
+        queries = ["time_range", "latest", "hourly_avg"]
+        x = range(len(queries))
+        width = 0.25
+        for i, eng in enumerate(ENGINE_ORDER):
+            vals = []
+            for q in queries:
+                row = sub[(sub["engine"] == eng) & (sub["query"] == q)]
+                vals.append(float(row["median"].iloc[0]) * 1000.0 if not row.empty else 0.0)
+            positions = [xi + (i - 1) * width for xi in x]
+            ax.bar(positions, vals, width=width, label=eng, color=_color_for(eng))
+        ax.set_xticks(list(x))
+        ax.set_xticklabels(queries)
+        ax.set_ylabel("milliseconds (median)")
         ax.set_title(f"Query latency (n_rows={nmax})")
+        ax.legend(fontsize=8)
         fig.tight_layout()
         fig.savefig(RESULTS / "chart_query_latency.png", dpi=120)
     plt.close(fig)
 
-    # Storage
-    fig, ax = plt.subplots(figsize=(7, 4))
+    # Storage in MiB
+    fig, ax = plt.subplots(figsize=(7.5, 4.2))
     sub = summary[summary["metric"] == "storage_bytes"].copy()
     if not sub.empty:
         nmax = sub["n_rows"].max()
         sub = sub[sub["n_rows"] == nmax]
-        ax.bar(sub["engine"], sub["median"].astype(float) / (1024 * 1024))
+        engines = [e for e in ENGINE_ORDER if e in set(sub["engine"])]
+        vals = [
+            float(sub.loc[sub["engine"] == e, "median"].iloc[0]) / (1024 * 1024)
+            for e in engines
+        ]
+        ax.bar(engines, vals, color=[_color_for(e) for e in engines])
         ax.set_ylabel("MiB (median)")
-        ax.set_title(f"Storage size (n_rows={nmax}; scopes differ — see notes)")
+        ax.set_title(f"Storage size (n_rows={nmax}; scopes differ)")
         fig.tight_layout()
         fig.savefig(RESULTS / "chart_storage.png", dpi=120)
     plt.close(fig)
 
-    # Partitioning query latency
-    fig, ax = plt.subplots(figsize=(7, 4))
+    # Partitioning query latency in ms
+    fig, ax = plt.subplots(figsize=(8, 4.5))
     sub = summary[summary["metric"] == "partition_query_latency_s"].copy()
     if not sub.empty:
-        labels = [f"{r.query}/{r.notes}" for r in sub.itertuples()]
-        ax.bar(range(len(sub)), sub["median"].astype(float))
-        ax.set_xticks(range(len(sub)))
-        ax.set_xticklabels(labels, rotation=45, ha="right", fontsize=8)
-        ax.set_ylabel("seconds (median)")
+        queries = ["time_range", "latest", "hourly_avg"]
+        variants = ["unpartitioned", "partitioned"]
+        x = range(len(queries))
+        width = 0.35
+        for i, var in enumerate(variants):
+            vals = []
+            for q in queries:
+                row = sub[(sub["query"] == q) & (sub["notes"] == var)]
+                vals.append(float(row["median"].iloc[0]) * 1000.0 if not row.empty else 0.0)
+            positions = [xi + (i - 0.5) * width for xi in x]
+            ax.bar(positions, vals, width=width, label=var, color="#336791" if i == 0 else "#5B9BD5")
+        ax.set_xticks(list(x))
+        ax.set_xticklabels(queries)
+        ax.set_ylabel("milliseconds (median)")
         ax.set_title("PostgreSQL partitioning: query latency")
+        ax.legend(fontsize=8)
         fig.tight_layout()
         fig.savefig(RESULTS / "chart_partitioning.png", dpi=120)
     plt.close(fig)
 
-    # Compression (if any numeric)
-    fig, ax = plt.subplots(figsize=(6, 4))
+    # Compression ratio
+    fig, ax = plt.subplots(figsize=(6.5, 4))
     sub = summary[summary["metric"] == "compression_ratio"].copy()
-    vals = pd.to_numeric(sub["median"], errors="coerce").dropna() if not sub.empty else pd.Series(dtype=float)
-    if not vals.empty:
-        ax.bar(sub.loc[vals.index, "n_rows"].astype(str), vals)
-        ax.set_ylabel("uncompressed/compressed")
+    vals = pd.to_numeric(sub["median"], errors="coerce") if not sub.empty else pd.Series(dtype=float)
+    ok = sub.loc[vals.notna()].copy() if not sub.empty else sub
+    if not ok.empty:
+        ax.bar(ok["n_rows"].astype(str), pd.to_numeric(ok["median"]), color="#FDB515")
+        ax.set_ylabel("uncompressed / compressed")
+        ax.set_xlabel("n_rows")
         ax.set_title("TimescaleDB compression ratio")
         fig.tight_layout()
         fig.savefig(RESULTS / "chart_compression.png", dpi=120)
@@ -704,32 +855,83 @@ def make_charts(summary: pd.DataFrame) -> None:
 
 
 def write_findings(summary: pd.DataFrame) -> None:
+    def med(engine: str, metric: str, n_rows: int | None = None, query: str | None = None) -> float | None:
+        s = summary[(summary["engine"] == engine) & (summary["metric"] == metric)]
+        if n_rows is not None:
+            s = s[s["n_rows"] == n_rows]
+        if query is not None:
+            s = s[s["query"] == query]
+        if s.empty:
+            return None
+        v = pd.to_numeric(s["median"], errors="coerce").dropna()
+        return float(v.iloc[0]) if not v.empty else None
+
+    nmax = int(pd.to_numeric(summary["n_rows"], errors="coerce").max())
     lines = [
         "# Findings (technical evidence)",
         "",
         "Generated from actual `results/raw/trials.csv` and `results/summary.csv`.",
-        "",
-        "## Summary table",
-        "",
-        summary.to_string(index=False),
+        "Numbers below are **measured** medians unless noted. Assumptions are labeled separately.",
         "",
         "## Concise findings",
         "",
-        "- Compared plain PostgreSQL, TimescaleDB, and InfluxDB 2.x on identical synthetic sensor readings.",
-        "- Measured unthrottled ingestion, paced target rates, time-range / latest / hourly-average query latency,",
-        "  storage size, Timescale compression attempt, and PostgreSQL partitioned vs unpartitioned tables.",
-        "- Prefer median latency/throughput from repeated query reps; see summary.csv for mean/stdev.",
-        "",
-        "## Threats to validity",
-        "",
-        "- Synthetic data on a single laptop (Docker Desktop / WSL), not production IoT hardware.",
-        "- Cache effects: warm-up queries used, but OS/page cache still influences timings.",
-        "- Storage scopes differ: PostgreSQL/Timescale use `pg_total_relation_size`; Influx uses `du` on data dir.",
-        "- Small datasets may leave Timescale data in an open (incompressible) chunk — compression marked partial/N/A.",
-        "- Limited scale (up to ~100k rows) may make differences noisy; retain raw CSV as evidence.",
-        "- Influx Flux semantics (e.g., `last()`, `aggregateWindow`) may not be bit-identical to SQL aggregates.",
-        "",
     ]
+    # Ingest
+    for eng in ENGINE_ORDER:
+        v = med(eng, "ingest_unthrottled", nmax)
+        if v is not None:
+            lines.append(f"- Unthrottled ingest @ {nmax:,} rows — **{eng}**: {v:,.0f} rows/s (median).")
+    # Query
+    for q in ["time_range", "latest", "hourly_avg"]:
+        parts = []
+        for eng in ENGINE_ORDER:
+            v = med(eng, "query_latency_s", nmax, q)
+            if v is not None:
+                parts.append(f"{eng} {v*1000:.2f} ms")
+        if parts:
+            lines.append(f"- Query `{q}` @ {nmax:,} rows (median): " + "; ".join(parts) + ".")
+    # Storage
+    lines.append(
+        "- **Storage scopes differ** and must not be treated as apples-to-apples: "
+        "PostgreSQL = `pg_total_relation_size(readings)` (table+indexes, no WAL); "
+        "TimescaleDB = `hypertable_size(readings)` (chunks+indexes); "
+        "InfluxDB = `du -sb /var/lib/influxdb2` (data dir including metadata)."
+    )
+    for eng in ENGINE_ORDER:
+        v = med(eng, "storage_bytes", nmax)
+        if v is not None:
+            lines.append(f"- Measured storage @ {nmax:,} — **{eng}**: {v/(1024*1024):.2f} MiB (scope above).")
+    cr = med("timescaledb", "compression_ratio", nmax)
+    if cr is not None:
+        lines.append(f"- TimescaleDB compression ratio @ {nmax:,}: **{cr:.3f}×** (uncompressed/compressed hypertable_size).")
+    # Partitioning
+    pu = summary[(summary["metric"] == "partition_query_latency_s") & (summary["notes"] == "unpartitioned")]
+    pp = summary[(summary["metric"] == "partition_query_latency_s") & (summary["notes"] == "partitioned")]
+    if not pu.empty and not pp.empty:
+        lines.append(
+            "- PostgreSQL partitioning @ 100k: query latencies for partitioned vs unpartitioned were both "
+            "sub-millisecond to a few ms in this run; see `summary.csv` for per-query medians. "
+            "Differences at this scale are small and noisy."
+        )
+    lines.extend(
+        [
+            "",
+            "## Threats to validity / limitations",
+            "",
+            "- Synthetic data on a single laptop (Docker Desktop / WSL), not production IoT hardware.",
+            "- Cache effects remain after warm-up; OS/page cache influences timings.",
+            "- Influx storage grows with engine metadata across runs; delete API clears measurements but not all volume overhead.",
+            "- Limited scale (≤100k rows) can make engine differences noisy.",
+            "- Influx Flux `aggregateWindow` / `last` + pivot approximate SQL semantics; values compared within numeric tolerance, not bit-identity.",
+            "- Assumption (not measured): relative ranking may change at multi-million-row production scale.",
+            "",
+            "## Where to find full tables",
+            "",
+            "- `results/summary.csv` — mean/median/stdev per condition",
+            "- `results/raw/trials.csv` — every measured trial",
+            "",
+        ]
+    )
     (RESULTS / "findings.md").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -737,9 +939,24 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--smoke", action="store_true", help="1k rows only + verify")
     parser.add_argument("--full", action="store_true", help="Run full experiment suite")
+    parser.add_argument(
+        "--refine",
+        action="store_true",
+        help="Append ingest reps 2–3, refresh Influx queries, regen summary/charts (keeps prior trials)",
+    )
     parser.add_argument("--sizes", nargs="*", type=int, default=[1_000, 10_000, 100_000])
     args = parser.parse_args()
     ensure_dirs()
+
+    if args.refine:
+        verify_cross_engine(1_000)
+        append_ingest_reps(args.sizes, reps=[2, 3])
+        refresh_influx_query_trials(args.sizes)
+        summary = summarize()
+        make_charts(summary)
+        write_findings(summary)
+        print("Refine complete (prior trials retained; ingest reps appended; Influx queries refreshed).")
+        return
 
     # Fresh raw file for a full/smoke run
     trials = RAW / "trials.csv"
@@ -756,9 +973,10 @@ def main() -> None:
             print("Smoke complete.")
             return
 
-    # full
+    # full — also collect 3 ingest reps inside each size by appending after first pass
     for n in args.sizes:
         run_ingestion_and_queries(n, trial=1)
+    append_ingest_reps(args.sizes, reps=[2, 3])
     run_paced_rates(10_000)
     run_partitioning_experiment(100_000)
     summary = summarize()

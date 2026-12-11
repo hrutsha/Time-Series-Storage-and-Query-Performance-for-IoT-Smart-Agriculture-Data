@@ -16,6 +16,8 @@ data/readings_*.csv
 !results/findings.md
 !results/raw/
 !results/raw/trials.csv
+!results/raw/trials_backup_pre_refine.csv
+!results/*_backup_pre_refine.*
 .idea/
 .vscode/
 *.log

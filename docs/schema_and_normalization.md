@@ -27,6 +27,8 @@ Same attributes as `readings`, `PRIMARY KEY (reading_id, ts)`, `PARTITION BY RAN
 ## TimescaleDB
 Same logical `sensors` + `readings` attributes; `readings` is a hypertable on `ts` with 1-day chunks. Compression settings (when enabled): segmentby `sensor_id`, orderby `ts DESC`.
 
+**Storage measurement:** use `hypertable_size('readings')` (includes chunks + indexes). Do not use parent-only `pg_total_relation_size('readings')` for hypertables.
+
 ## InfluxDB 2.x
 See `sql/influx_schema.md`. Measurement `readings`; tag `sensor_id`; fields `temperature`, `humidity`, `soil_moisture`.
 

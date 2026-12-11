@@ -1,137 +1,155 @@
 engine,metric,query,n_rows,trial,rep,value,result_rows,unit,status,notes
 postgres,ingest_unthrottled,,1000,1,1,44691.53899777274,1000,rows_per_sec,ok,elapsed_s=0.022376;pg=16.6 (Debian 16.6-1.pgdg120+1)
-postgres,query_latency_s,time_range,1000,1,1,0.000865800000156014,50,seconds,ok,readings
-postgres,query_latency_s,time_range,1000,1,2,0.0007978999997249048,50,seconds,ok,readings
-postgres,query_latency_s,time_range,1000,1,3,0.0006428000001506007,50,seconds,ok,readings
-postgres,query_latency_s,latest,1000,1,1,0.000690899999881367,1,seconds,ok,readings
-postgres,query_latency_s,latest,1000,1,2,0.0007467000000360713,1,seconds,ok,readings
-postgres,query_latency_s,latest,1000,1,3,0.0007900000000518048,1,seconds,ok,readings
-postgres,query_latency_s,hourly_avg,1000,1,1,0.0007015000001047156,17,seconds,ok,readings
-postgres,query_latency_s,hourly_avg,1000,1,2,0.0006184999997458362,17,seconds,ok,readings
-postgres,query_latency_s,hourly_avg,1000,1,3,0.0006324999999378633,17,seconds,ok,readings
-postgres,storage_bytes,,1000,1,1,245760,1000,bytes,ok,pg_total_relation_size(readings) tables+indexes; excludes WAL
-timescaledb,ingest_unthrottled,,1000,1,1,10634.089487989579,1000,rows_per_sec,ok,elapsed_s=0.094037;ts=2.17.2
-timescaledb,query_latency_s,time_range,1000,1,1,0.0009195999996336468,50,seconds,ok,readings
-timescaledb,query_latency_s,time_range,1000,1,2,0.0008213000000978354,50,seconds,ok,readings
-timescaledb,query_latency_s,time_range,1000,1,3,0.0008843000000524626,50,seconds,ok,readings
-timescaledb,query_latency_s,latest,1000,1,1,0.0007006999999248364,1,seconds,ok,readings
-timescaledb,query_latency_s,latest,1000,1,2,0.0006602000003113062,1,seconds,ok,readings
-timescaledb,query_latency_s,latest,1000,1,3,0.0011959999997088744,1,seconds,ok,readings
-timescaledb,query_latency_s,hourly_avg,1000,1,1,0.0009476999998696556,17,seconds,ok,readings
-timescaledb,query_latency_s,hourly_avg,1000,1,2,0.0015278000000762404,17,seconds,ok,readings
-timescaledb,query_latency_s,hourly_avg,1000,1,3,0.0012194999999337597,17,seconds,ok,readings
-timescaledb,storage_bytes,,1000,1,1,229376,1000,bytes,ok,uncompressed; hypertable_size(readings) includes chunks+indexes
+postgres,query_latency_s,time_range,1000,1,1,0.000865800000156,50,seconds,ok,readings
+postgres,query_latency_s,time_range,1000,1,2,0.0007978999997249,50,seconds,ok,readings
+postgres,query_latency_s,time_range,1000,1,3,0.0006428000001506,50,seconds,ok,readings
+postgres,query_latency_s,latest,1000,1,1,0.0006908999998813,1,seconds,ok,readings
+postgres,query_latency_s,latest,1000,1,2,0.000746700000036,1,seconds,ok,readings
+postgres,query_latency_s,latest,1000,1,3,0.0007900000000518,1,seconds,ok,readings
+postgres,query_latency_s,hourly_avg,1000,1,1,0.0007015000001047,17,seconds,ok,readings
+postgres,query_latency_s,hourly_avg,1000,1,2,0.0006184999997458,17,seconds,ok,readings
+postgres,query_latency_s,hourly_avg,1000,1,3,0.0006324999999378,17,seconds,ok,readings
+postgres,storage_bytes,,1000,1,1,245760.0,1000,bytes,ok,pg_total_relation_size(readings) tables+indexes; excludes WAL
+timescaledb,ingest_unthrottled,,1000,1,1,10634.08948798958,1000,rows_per_sec,ok,elapsed_s=0.094037;ts=2.17.2
+timescaledb,query_latency_s,time_range,1000,1,1,0.0009195999996336,50,seconds,ok,readings
+timescaledb,query_latency_s,time_range,1000,1,2,0.0008213000000978,50,seconds,ok,readings
+timescaledb,query_latency_s,time_range,1000,1,3,0.0008843000000524,50,seconds,ok,readings
+timescaledb,query_latency_s,latest,1000,1,1,0.0007006999999248,1,seconds,ok,readings
+timescaledb,query_latency_s,latest,1000,1,2,0.0006602000003113,1,seconds,ok,readings
+timescaledb,query_latency_s,latest,1000,1,3,0.0011959999997088,1,seconds,ok,readings
+timescaledb,query_latency_s,hourly_avg,1000,1,1,0.0009476999998696,17,seconds,ok,readings
+timescaledb,query_latency_s,hourly_avg,1000,1,2,0.0015278000000762,17,seconds,ok,readings
+timescaledb,query_latency_s,hourly_avg,1000,1,3,0.0012194999999337,17,seconds,ok,readings
+timescaledb,storage_bytes,,1000,1,1,229376.0,1000,bytes,ok,uncompressed; hypertable_size(readings) includes chunks+indexes
 timescaledb,compression_ratio,,1000,1,1,1.8666666666666667,1,uncompressed_bytes/compressed_bytes,ok,chunks_compressed=1; before=229376; after=122880; ratio_uncompressed_over_compressed=1.8666666666666667
-timescaledb,storage_bytes_compressed,,1000,1,1,122880,1,bytes,ok,chunks_compressed=1; before=229376; after=122880; ratio_uncompressed_over_compressed=1.8666666666666667
+timescaledb,storage_bytes_compressed,,1000,1,1,122880.0,1,bytes,ok,chunks_compressed=1; before=229376; after=122880; ratio_uncompressed_over_compressed=1.8666666666666667
 influxdb,ingest_unthrottled,,1000,1,1,34142.161130429995,1000,rows_per_sec,ok,elapsed_s=0.029289;influx=v2.7.11
-influxdb,query_latency_s,time_range,1000,1,1,0.006868000000395114,50,seconds,ok,
-influxdb,query_latency_s,time_range,1000,1,2,0.0060401000000638305,50,seconds,ok,
-influxdb,query_latency_s,time_range,1000,1,3,0.01042250000000422,50,seconds,ok,
-influxdb,query_latency_s,latest,1000,1,1,0.005600399999821093,3,seconds,ok,
-influxdb,query_latency_s,latest,1000,1,2,0.005059499999788386,3,seconds,ok,
-influxdb,query_latency_s,latest,1000,1,3,0.0050994000002901885,3,seconds,ok,
-influxdb,query_latency_s,hourly_avg,1000,1,1,0.02382400000033158,51,seconds,ok,
-influxdb,query_latency_s,hourly_avg,1000,1,2,0.005559700000048906,51,seconds,ok,
-influxdb,query_latency_s,hourly_avg,1000,1,3,0.005723300000227027,51,seconds,ok,
-influxdb,storage_bytes,,1000,1,1,45232407,1000,bytes,ok,du -sb /var/lib/influxdb2 (engine data dir; includes metadata); agrotimedb_agro_influx_data     1         44.71MB
+influxdb,storage_bytes,,1000,1,1,45232407.0,1000,bytes,ok,du -sb /var/lib/influxdb2 (engine data dir; includes metadata); agrotimedb_agro_influx_data     1         44.71MB
 postgres,ingest_unthrottled,,10000,1,1,59502.23996182322,10000,rows_per_sec,ok,elapsed_s=0.168061;pg=16.6 (Debian 16.6-1.pgdg120+1)
-postgres,query_latency_s,time_range,10000,1,1,0.0007728999999017105,144,seconds,ok,readings
-postgres,query_latency_s,time_range,10000,1,2,0.0007830999998077459,144,seconds,ok,readings
-postgres,query_latency_s,time_range,10000,1,3,0.0007913999997981591,144,seconds,ok,readings
-postgres,query_latency_s,latest,10000,1,1,0.0005737999999837484,1,seconds,ok,readings
-postgres,query_latency_s,latest,10000,1,2,0.0007631999997101957,1,seconds,ok,readings
-postgres,query_latency_s,latest,10000,1,3,0.0008007000001271081,1,seconds,ok,readings
-postgres,query_latency_s,hourly_avg,10000,1,1,0.0008903000002646877,48,seconds,ok,readings
-postgres,query_latency_s,hourly_avg,10000,1,2,0.0007439000000886153,48,seconds,ok,readings
-postgres,query_latency_s,hourly_avg,10000,1,3,0.0007490000002690067,48,seconds,ok,readings
-postgres,storage_bytes,,10000,1,1,1802240,10000,bytes,ok,pg_total_relation_size(readings) tables+indexes; excludes WAL
+postgres,query_latency_s,time_range,10000,1,1,0.0007728999999017,144,seconds,ok,readings
+postgres,query_latency_s,time_range,10000,1,2,0.0007830999998077,144,seconds,ok,readings
+postgres,query_latency_s,time_range,10000,1,3,0.0007913999997981,144,seconds,ok,readings
+postgres,query_latency_s,latest,10000,1,1,0.0005737999999837,1,seconds,ok,readings
+postgres,query_latency_s,latest,10000,1,2,0.0007631999997101,1,seconds,ok,readings
+postgres,query_latency_s,latest,10000,1,3,0.0008007000001271,1,seconds,ok,readings
+postgres,query_latency_s,hourly_avg,10000,1,1,0.0008903000002646,48,seconds,ok,readings
+postgres,query_latency_s,hourly_avg,10000,1,2,0.0007439000000886,48,seconds,ok,readings
+postgres,query_latency_s,hourly_avg,10000,1,3,0.000749000000269,48,seconds,ok,readings
+postgres,storage_bytes,,10000,1,1,1802240.0,10000,bytes,ok,pg_total_relation_size(readings) tables+indexes; excludes WAL
 timescaledb,ingest_unthrottled,,10000,1,1,12580.903069799027,10000,rows_per_sec,ok,elapsed_s=0.794856;ts=2.17.2
-timescaledb,query_latency_s,time_range,10000,1,1,0.001143099999808328,144,seconds,ok,readings
-timescaledb,query_latency_s,time_range,10000,1,2,0.001387100000101782,144,seconds,ok,readings
-timescaledb,query_latency_s,time_range,10000,1,3,0.0012247999998180603,144,seconds,ok,readings
-timescaledb,query_latency_s,latest,10000,1,1,0.0009519999998701678,1,seconds,ok,readings
-timescaledb,query_latency_s,latest,10000,1,2,0.00095389999978579,1,seconds,ok,readings
-timescaledb,query_latency_s,latest,10000,1,3,0.0009110999999393243,1,seconds,ok,readings
-timescaledb,query_latency_s,hourly_avg,10000,1,1,0.0012020999997730542,48,seconds,ok,readings
-timescaledb,query_latency_s,hourly_avg,10000,1,2,0.0011509000000842207,48,seconds,ok,readings
-timescaledb,query_latency_s,hourly_avg,10000,1,3,0.001197399999909976,48,seconds,ok,readings
-timescaledb,storage_bytes,,10000,1,1,1908736,10000,bytes,ok,uncompressed; hypertable_size(readings) includes chunks+indexes
+timescaledb,query_latency_s,time_range,10000,1,1,0.0011430999998083,144,seconds,ok,readings
+timescaledb,query_latency_s,time_range,10000,1,2,0.0013871000001017,144,seconds,ok,readings
+timescaledb,query_latency_s,time_range,10000,1,3,0.001224799999818,144,seconds,ok,readings
+timescaledb,query_latency_s,latest,10000,1,1,0.0009519999998701,1,seconds,ok,readings
+timescaledb,query_latency_s,latest,10000,1,2,0.0009538999997857,1,seconds,ok,readings
+timescaledb,query_latency_s,latest,10000,1,3,0.0009110999999393,1,seconds,ok,readings
+timescaledb,query_latency_s,hourly_avg,10000,1,1,0.001202099999773,48,seconds,ok,readings
+timescaledb,query_latency_s,hourly_avg,10000,1,2,0.0011509000000842,48,seconds,ok,readings
+timescaledb,query_latency_s,hourly_avg,10000,1,3,0.0011973999999099,48,seconds,ok,readings
+timescaledb,storage_bytes,,10000,1,1,1908736.0,10000,bytes,ok,uncompressed; hypertable_size(readings) includes chunks+indexes
 timescaledb,compression_ratio,,10000,1,1,1.6762589928057554,7,uncompressed_bytes/compressed_bytes,ok,chunks_compressed=7; before=1908736; after=1138688; ratio_uncompressed_over_compressed=1.6762589928057554
-timescaledb,storage_bytes_compressed,,10000,1,1,1138688,7,bytes,ok,chunks_compressed=7; before=1908736; after=1138688; ratio_uncompressed_over_compressed=1.6762589928057554
+timescaledb,storage_bytes_compressed,,10000,1,1,1138688.0,7,bytes,ok,chunks_compressed=7; before=1908736; after=1138688; ratio_uncompressed_over_compressed=1.6762589928057554
 influxdb,ingest_unthrottled,,10000,1,1,58874.403823005145,10000,rows_per_sec,ok,elapsed_s=0.169853;influx=v2.7.11
-influxdb,query_latency_s,time_range,10000,1,1,0.0068061000001762295,144,seconds,ok,
-influxdb,query_latency_s,time_range,10000,1,2,0.01702309999973295,144,seconds,ok,
-influxdb,query_latency_s,time_range,10000,1,3,0.006189199999880657,144,seconds,ok,
-influxdb,query_latency_s,latest,10000,1,1,0.005335699999704957,3,seconds,ok,
-influxdb,query_latency_s,latest,10000,1,2,0.026660399999855144,3,seconds,ok,
-influxdb,query_latency_s,latest,10000,1,3,0.006073399999877438,3,seconds,ok,
-influxdb,query_latency_s,hourly_avg,10000,1,1,0.006258600000364822,144,seconds,ok,
-influxdb,query_latency_s,hourly_avg,10000,1,2,0.026417699999910838,144,seconds,ok,
-influxdb,query_latency_s,hourly_avg,10000,1,3,0.0329185000000507,144,seconds,ok,
-influxdb,storage_bytes,,10000,1,1,46070320,10000,bytes,ok,du -sb /var/lib/influxdb2 (engine data dir; includes metadata); agrotimedb_agro_influx_data     1         45.55MB
+influxdb,storage_bytes,,10000,1,1,46070320.0,10000,bytes,ok,du -sb /var/lib/influxdb2 (engine data dir; includes metadata); agrotimedb_agro_influx_data     1         45.55MB
 postgres,ingest_unthrottled,,100000,1,1,66548.00713342,100000,rows_per_sec,ok,elapsed_s=1.502675;pg=16.6 (Debian 16.6-1.pgdg120+1)
-postgres,query_latency_s,time_range,100000,1,1,0.0008972999999059539,144,seconds,ok,readings
-postgres,query_latency_s,time_range,100000,1,2,0.0008763999999246153,144,seconds,ok,readings
-postgres,query_latency_s,time_range,100000,1,3,0.0008600000001024455,144,seconds,ok,readings
-postgres,query_latency_s,latest,100000,1,1,0.0005036000002291985,1,seconds,ok,readings
-postgres,query_latency_s,latest,100000,1,2,0.0005236000001787033,1,seconds,ok,readings
-postgres,query_latency_s,latest,100000,1,3,0.0005400000000008731,1,seconds,ok,readings
-postgres,query_latency_s,hourly_avg,100000,1,1,0.0007696999996369414,48,seconds,ok,readings
-postgres,query_latency_s,hourly_avg,100000,1,2,0.0007384999998976127,48,seconds,ok,readings
-postgres,query_latency_s,hourly_avg,100000,1,3,0.0007584999998471176,48,seconds,ok,readings
-postgres,storage_bytes,,100000,1,1,17825792,100000,bytes,ok,pg_total_relation_size(readings) tables+indexes; excludes WAL
-timescaledb,ingest_unthrottled,,100000,1,1,10711.917118127027,100000,rows_per_sec,ok,elapsed_s=9.335397;ts=2.17.2
-timescaledb,query_latency_s,time_range,100000,1,1,0.001203799999984767,144,seconds,ok,readings
-timescaledb,query_latency_s,time_range,100000,1,2,0.0019422000000304251,144,seconds,ok,readings
-timescaledb,query_latency_s,time_range,100000,1,3,0.0014865999996800383,144,seconds,ok,readings
-timescaledb,query_latency_s,latest,100000,1,1,0.002254699999866716,1,seconds,ok,readings
-timescaledb,query_latency_s,latest,100000,1,2,0.0022291000000222994,1,seconds,ok,readings
-timescaledb,query_latency_s,latest,100000,1,3,0.0024375000002692104,1,seconds,ok,readings
-timescaledb,query_latency_s,hourly_avg,100000,1,1,0.001271300000098563,48,seconds,ok,readings
-timescaledb,query_latency_s,hourly_avg,100000,1,2,0.0023369000000457163,48,seconds,ok,readings
-timescaledb,query_latency_s,hourly_avg,100000,1,3,0.0014508999997815408,48,seconds,ok,readings
-timescaledb,storage_bytes,,100000,1,1,18825216,100000,bytes,ok,uncompressed; hypertable_size(readings) includes chunks+indexes
+postgres,query_latency_s,time_range,100000,1,1,0.0008972999999059,144,seconds,ok,readings
+postgres,query_latency_s,time_range,100000,1,2,0.0008763999999246,144,seconds,ok,readings
+postgres,query_latency_s,time_range,100000,1,3,0.0008600000001024,144,seconds,ok,readings
+postgres,query_latency_s,latest,100000,1,1,0.0005036000002291,1,seconds,ok,readings
+postgres,query_latency_s,latest,100000,1,2,0.0005236000001787,1,seconds,ok,readings
+postgres,query_latency_s,latest,100000,1,3,0.0005400000000008,1,seconds,ok,readings
+postgres,query_latency_s,hourly_avg,100000,1,1,0.0007696999996369,48,seconds,ok,readings
+postgres,query_latency_s,hourly_avg,100000,1,2,0.0007384999998976,48,seconds,ok,readings
+postgres,query_latency_s,hourly_avg,100000,1,3,0.0007584999998471,48,seconds,ok,readings
+postgres,storage_bytes,,100000,1,1,17825792.0,100000,bytes,ok,pg_total_relation_size(readings) tables+indexes; excludes WAL
+timescaledb,ingest_unthrottled,,100000,1,1,10711.917118127029,100000,rows_per_sec,ok,elapsed_s=9.335397;ts=2.17.2
+timescaledb,query_latency_s,time_range,100000,1,1,0.0012037999999847,144,seconds,ok,readings
+timescaledb,query_latency_s,time_range,100000,1,2,0.0019422000000304,144,seconds,ok,readings
+timescaledb,query_latency_s,time_range,100000,1,3,0.00148659999968,144,seconds,ok,readings
+timescaledb,query_latency_s,latest,100000,1,1,0.0022546999998667,1,seconds,ok,readings
+timescaledb,query_latency_s,latest,100000,1,2,0.0022291000000222,1,seconds,ok,readings
+timescaledb,query_latency_s,latest,100000,1,3,0.0024375000002692,1,seconds,ok,readings
+timescaledb,query_latency_s,hourly_avg,100000,1,1,0.0012713000000985,48,seconds,ok,readings
+timescaledb,query_latency_s,hourly_avg,100000,1,2,0.0023369000000457,48,seconds,ok,readings
+timescaledb,query_latency_s,hourly_avg,100000,1,3,0.0014508999997815,48,seconds,ok,readings
+timescaledb,storage_bytes,,100000,1,1,18825216.0,100000,bytes,ok,uncompressed; hypertable_size(readings) includes chunks+indexes
 timescaledb,compression_ratio,,100000,1,1,1.656813266041817,70,uncompressed_bytes/compressed_bytes,ok,chunks_compressed=70; before=18825216; after=11362304; ratio_uncompressed_over_compressed=1.656813266041817
-timescaledb,storage_bytes_compressed,,100000,1,1,11362304,70,bytes,ok,chunks_compressed=70; before=18825216; after=11362304; ratio_uncompressed_over_compressed=1.656813266041817
+timescaledb,storage_bytes_compressed,,100000,1,1,11362304.0,70,bytes,ok,chunks_compressed=70; before=18825216; after=11362304; ratio_uncompressed_over_compressed=1.656813266041817
 influxdb,ingest_unthrottled,,100000,1,1,66080.06948450729,100000,rows_per_sec,ok,elapsed_s=1.513316;influx=v2.7.11
-influxdb,query_latency_s,time_range,100000,1,1,0.031506700000136334,144,seconds,ok,
-influxdb,query_latency_s,time_range,100000,1,2,0.007479500000044936,144,seconds,ok,
-influxdb,query_latency_s,time_range,100000,1,3,0.00844280000001163,144,seconds,ok,
-influxdb,query_latency_s,latest,100000,1,1,0.005408299999999144,3,seconds,ok,
-influxdb,query_latency_s,latest,100000,1,2,0.015256900000167661,3,seconds,ok,
-influxdb,query_latency_s,latest,100000,1,3,0.005113499999879423,3,seconds,ok,
-influxdb,query_latency_s,hourly_avg,100000,1,1,0.006111700000019482,144,seconds,ok,
-influxdb,query_latency_s,hourly_avg,100000,1,2,0.006259800000407267,144,seconds,ok,
-influxdb,query_latency_s,hourly_avg,100000,1,3,0.0067766000001938664,144,seconds,ok,
-influxdb,storage_bytes,,100000,1,1,54166292,100000,bytes,ok,du -sb /var/lib/influxdb2 (engine data dir; includes metadata); agrotimedb_agro_influx_data     1         53.64MB
-postgres,ingest_paced,,10000,1,1,999.9425732980457,10000,rows_per_sec,ok,target_rate=1000;wall_s=10.000574
+influxdb,storage_bytes,,100000,1,1,54166292.0,100000,bytes,ok,du -sb /var/lib/influxdb2 (engine data dir; includes metadata); agrotimedb_agro_influx_data     1         53.64MB
+postgres,ingest_paced,,10000,1,1,999.9425732980455,10000,rows_per_sec,ok,target_rate=1000;wall_s=10.000574
 postgres,ingest_paced,,10000,1,1,4998.161676135272,10000,rows_per_sec,ok,target_rate=5000;wall_s=2.000736
 postgres,ingest_paced,,10000,1,1,9992.328889113132,10000,rows_per_sec,ok,target_rate=10000;wall_s=1.000768
 timescaledb,ingest_paced,,10000,1,1,999.9390237183444,10000,rows_per_sec,ok,target_rate=1000;wall_s=10.000610
 timescaledb,ingest_paced,,10000,1,1,4998.423996913718,10000,rows_per_sec,ok,target_rate=5000;wall_s=2.000631
 timescaledb,ingest_paced,,10000,1,1,8453.982227191358,10000,rows_per_sec,ok,target_rate=10000;wall_s=1.182875
-influxdb,ingest_paced,,10000,1,1,999.9388237427519,10000,rows_per_sec,ok,target_rate=1000;wall_s=10.000612
+influxdb,ingest_paced,,10000,1,1,999.938823742752,10000,rows_per_sec,ok,target_rate=1000;wall_s=10.000612
 influxdb,ingest_paced,,10000,1,1,4998.50794537781,10000,rows_per_sec,ok,target_rate=5000;wall_s=2.000597
-influxdb,ingest_paced,,10000,1,1,9995.631908854359,10000,rows_per_sec,ok,target_rate=10000;wall_s=1.000437
-postgres,partition_query_latency_s,time_range,100000,1,1,0.001111999999920954,144,seconds,ok,unpartitioned
-postgres,partition_query_latency_s,time_range,100000,1,2,0.003978799999913463,144,seconds,ok,unpartitioned
-postgres,partition_query_latency_s,time_range,100000,1,3,0.001091300000098272,144,seconds,ok,unpartitioned
-postgres,partition_query_latency_s,latest,100000,1,1,0.0005368000001908513,1,seconds,ok,unpartitioned
-postgres,partition_query_latency_s,latest,100000,1,2,0.0005747999998675368,1,seconds,ok,unpartitioned
-postgres,partition_query_latency_s,latest,100000,1,3,0.0005569999998442654,1,seconds,ok,unpartitioned
-postgres,partition_query_latency_s,hourly_avg,100000,1,1,0.0008071000002018991,48,seconds,ok,unpartitioned
-postgres,partition_query_latency_s,hourly_avg,100000,1,2,0.0010062000001198612,48,seconds,ok,unpartitioned
-postgres,partition_query_latency_s,hourly_avg,100000,1,3,0.0008325000003424066,48,seconds,ok,unpartitioned
-postgres,partition_storage_bytes,,100000,1,1,17825792,100000,bytes,ok,unpartitioned
-postgres,partition_query_latency_s,time_range,100000,1,1,0.000802199999725417,144,seconds,ok,partitioned
-postgres,partition_query_latency_s,time_range,100000,1,2,0.0008993999999802327,144,seconds,ok,partitioned
-postgres,partition_query_latency_s,time_range,100000,1,3,0.0007872000001043489,144,seconds,ok,partitioned
-postgres,partition_query_latency_s,latest,100000,1,1,0.000654599999961647,1,seconds,ok,partitioned
-postgres,partition_query_latency_s,latest,100000,1,2,0.0006398999998964428,1,seconds,ok,partitioned
-postgres,partition_query_latency_s,latest,100000,1,3,0.0007888999998613144,1,seconds,ok,partitioned
-postgres,partition_query_latency_s,hourly_avg,100000,1,1,0.0007593999998789513,48,seconds,ok,partitioned
-postgres,partition_query_latency_s,hourly_avg,100000,1,2,0.0007399000000987144,48,seconds,ok,partitioned
-postgres,partition_query_latency_s,hourly_avg,100000,1,3,0.0008489000001645763,48,seconds,ok,partitioned
-postgres,partition_storage_bytes,,100000,1,1,18751488,100000,bytes,ok,partitioned
+influxdb,ingest_paced,,10000,1,1,9995.63190885436,10000,rows_per_sec,ok,target_rate=10000;wall_s=1.000437
+postgres,partition_query_latency_s,time_range,100000,1,1,0.0011119999999209,144,seconds,ok,unpartitioned
+postgres,partition_query_latency_s,time_range,100000,1,2,0.0039787999999134,144,seconds,ok,unpartitioned
+postgres,partition_query_latency_s,time_range,100000,1,3,0.0010913000000982,144,seconds,ok,unpartitioned
+postgres,partition_query_latency_s,latest,100000,1,1,0.0005368000001908,1,seconds,ok,unpartitioned
+postgres,partition_query_latency_s,latest,100000,1,2,0.0005747999998675,1,seconds,ok,unpartitioned
+postgres,partition_query_latency_s,latest,100000,1,3,0.0005569999998442,1,seconds,ok,unpartitioned
+postgres,partition_query_latency_s,hourly_avg,100000,1,1,0.0008071000002018,48,seconds,ok,unpartitioned
+postgres,partition_query_latency_s,hourly_avg,100000,1,2,0.0010062000001198,48,seconds,ok,unpartitioned
+postgres,partition_query_latency_s,hourly_avg,100000,1,3,0.0008325000003424,48,seconds,ok,unpartitioned
+postgres,partition_storage_bytes,,100000,1,1,17825792.0,100000,bytes,ok,unpartitioned
+postgres,partition_query_latency_s,time_range,100000,1,1,0.0008021999997254,144,seconds,ok,partitioned
+postgres,partition_query_latency_s,time_range,100000,1,2,0.0008993999999802,144,seconds,ok,partitioned
+postgres,partition_query_latency_s,time_range,100000,1,3,0.0007872000001043,144,seconds,ok,partitioned
+postgres,partition_query_latency_s,latest,100000,1,1,0.0006545999999616,1,seconds,ok,partitioned
+postgres,partition_query_latency_s,latest,100000,1,2,0.0006398999998964,1,seconds,ok,partitioned
+postgres,partition_query_latency_s,latest,100000,1,3,0.0007888999998613,1,seconds,ok,partitioned
+postgres,partition_query_latency_s,hourly_avg,100000,1,1,0.0007593999998789,48,seconds,ok,partitioned
+postgres,partition_query_latency_s,hourly_avg,100000,1,2,0.0007399000000987,48,seconds,ok,partitioned
+postgres,partition_query_latency_s,hourly_avg,100000,1,3,0.0008489000001645,48,seconds,ok,partitioned
+postgres,partition_storage_bytes,,100000,1,1,18751488.0,100000,bytes,ok,partitioned
 postgres,partition_ingest_s,,100000,1,1,1.6279566000002887,100000,seconds,ok,unpartitioned
 postgres,partition_ingest_s,,100000,1,1,1.558396299999913,100000,seconds,ok,partitioned
+postgres,ingest_unthrottled,,1000,1,2,34228.640472590894,1000,rows_per_sec,ok,elapsed_s=0.029215;pg=16.6 (Debian 16.6-1.pgdg120+1);append_rep
+timescaledb,ingest_unthrottled,,1000,1,2,7249.339585153345,1000,rows_per_sec,ok,elapsed_s=0.137944;ts=2.17.2;append_rep
+influxdb,ingest_unthrottled,,1000,1,2,18401.63406502219,1000,rows_per_sec,ok,elapsed_s=0.054343;influx=v2.7.11;append_rep
+postgres,ingest_unthrottled,,1000,1,3,41964.26323355298,1000,rows_per_sec,ok,elapsed_s=0.023830;pg=16.6 (Debian 16.6-1.pgdg120+1);append_rep
+timescaledb,ingest_unthrottled,,1000,1,3,9475.834726265171,1000,rows_per_sec,ok,elapsed_s=0.105532;ts=2.17.2;append_rep
+influxdb,ingest_unthrottled,,1000,1,3,18632.14006893746,1000,rows_per_sec,ok,elapsed_s=0.053671;influx=v2.7.11;append_rep
+postgres,ingest_unthrottled,,10000,1,2,52914.78444372772,10000,rows_per_sec,ok,elapsed_s=0.188983;pg=16.6 (Debian 16.6-1.pgdg120+1);append_rep
+timescaledb,ingest_unthrottled,,10000,1,2,11533.561105788318,10000,rows_per_sec,ok,elapsed_s=0.867035;ts=2.17.2;append_rep
+influxdb,ingest_unthrottled,,10000,1,2,54929.873776673,10000,rows_per_sec,ok,elapsed_s=0.182050;influx=v2.7.11;append_rep
+postgres,ingest_unthrottled,,10000,1,3,52607.46257892602,10000,rows_per_sec,ok,elapsed_s=0.190087;pg=16.6 (Debian 16.6-1.pgdg120+1);append_rep
+timescaledb,ingest_unthrottled,,10000,1,3,10369.7693846258,10000,rows_per_sec,ok,elapsed_s=0.964342;ts=2.17.2;append_rep
+influxdb,ingest_unthrottled,,10000,1,3,65186.41358690774,10000,rows_per_sec,ok,elapsed_s=0.153406;influx=v2.7.11;append_rep
+postgres,ingest_unthrottled,,100000,1,2,25422.64641207257,100000,rows_per_sec,ok,elapsed_s=3.933501;pg=16.6 (Debian 16.6-1.pgdg120+1);append_rep
+timescaledb,ingest_unthrottled,,100000,1,2,10707.620373569342,100000,rows_per_sec,ok,elapsed_s=9.339143;ts=2.17.2;append_rep
+influxdb,ingest_unthrottled,,100000,1,2,58250.339220849295,100000,rows_per_sec,ok,elapsed_s=1.716728;influx=v2.7.11;append_rep
+postgres,ingest_unthrottled,,100000,1,3,52018.23197415624,100000,rows_per_sec,ok,elapsed_s=1.922403;pg=16.6 (Debian 16.6-1.pgdg120+1);append_rep
+timescaledb,ingest_unthrottled,,100000,1,3,10414.15045604319,100000,rows_per_sec,ok,elapsed_s=9.602320;ts=2.17.2;append_rep
+influxdb,ingest_unthrottled,,100000,1,3,63981.986767375645,100000,rows_per_sec,ok,elapsed_s=1.562940;influx=v2.7.11;append_rep
+influxdb,query_latency_s,time_range,1000,1,1,0.027479200000016135,50,seconds,ok,
+influxdb,query_latency_s,time_range,1000,1,2,0.024211899999954767,50,seconds,ok,
+influxdb,query_latency_s,time_range,1000,1,3,0.03478289999975459,50,seconds,ok,
+influxdb,query_latency_s,latest,1000,1,1,0.030178200000136712,1,seconds,ok,
+influxdb,query_latency_s,latest,1000,1,2,0.0063353999998980726,1,seconds,ok,
+influxdb,query_latency_s,latest,1000,1,3,0.005521200000202953,1,seconds,ok,
+influxdb,query_latency_s,hourly_avg,1000,1,1,0.00828910000018368,17,seconds,ok,
+influxdb,query_latency_s,hourly_avg,1000,1,2,0.006303299999672163,17,seconds,ok,
+influxdb,query_latency_s,hourly_avg,1000,1,3,0.02913699999999153,17,seconds,ok,
+influxdb,query_latency_s,time_range,10000,1,1,0.007413199999973585,144,seconds,ok,
+influxdb,query_latency_s,time_range,10000,1,2,0.007501300000058109,144,seconds,ok,
+influxdb,query_latency_s,time_range,10000,1,3,0.007506899999953021,144,seconds,ok,
+influxdb,query_latency_s,latest,10000,1,1,0.00567189999992479,1,seconds,ok,
+influxdb,query_latency_s,latest,10000,1,2,0.005375000000185537,1,seconds,ok,
+influxdb,query_latency_s,latest,10000,1,3,0.006307999999989988,1,seconds,ok,
+influxdb,query_latency_s,hourly_avg,10000,1,1,0.007307200000013836,48,seconds,ok,
+influxdb,query_latency_s,hourly_avg,10000,1,2,0.025039699999979348,48,seconds,ok,
+influxdb,query_latency_s,hourly_avg,10000,1,3,0.03116169999975682,48,seconds,ok,
+influxdb,query_latency_s,time_range,100000,1,1,0.029589199999918492,144,seconds,ok,
+influxdb,query_latency_s,time_range,100000,1,2,0.007264800000029936,144,seconds,ok,
+influxdb,query_latency_s,time_range,100000,1,3,0.018961599999784085,144,seconds,ok,
+influxdb,query_latency_s,latest,100000,1,1,0.0346783999998479,1,seconds,ok,
+influxdb,query_latency_s,latest,100000,1,2,0.006548700000166718,1,seconds,ok,
+influxdb,query_latency_s,latest,100000,1,3,0.006270899999890389,1,seconds,ok,
+influxdb,query_latency_s,hourly_avg,100000,1,1,0.007921700000224519,48,seconds,ok,
+influxdb,query_latency_s,hourly_avg,100000,1,2,0.023268299999926967,48,seconds,ok,
+influxdb,query_latency_s,hourly_avg,100000,1,3,0.006408799999917392,48,seconds,ok,

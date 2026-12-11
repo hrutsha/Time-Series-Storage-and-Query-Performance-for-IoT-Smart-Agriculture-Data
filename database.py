@@ -317,6 +317,7 @@ from(bucket: "{bucket}")
 
 
 def q_latest_influx(sensor_id: int) -> list[dict[str, Any]]:
+    """Latest reading for one sensor; pivoted to one row with all fields (SQL-equivalent shape)."""
     org = env("INFLUX_ORG")
     bucket = env("INFLUX_BUCKET")
     flux = f'''
@@ -324,6 +325,8 @@ from(bucket: "{bucket}")
   |> range(start: 0)
   |> filter(fn: (r) => r._measurement == "readings" and r.sensor_id == "{sensor_id}")
   |> last()
+  |> group()
+  |> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value")
 '''
     with influx_client() as client:
         tables = client.query_api().query(flux, org=org)
@@ -337,6 +340,7 @@ from(bucket: "{bucket}")
 def q_hourly_avg_influx(
     sensor_id: int, start_ts: pd.Timestamp, end_ts: pd.Timestamp
 ) -> list[dict[str, Any]]:
+    """Hourly means pivoted to one row per hour (SQL-equivalent shape)."""
     org = env("INFLUX_ORG")
     bucket = env("INFLUX_BUCKET")
     start = start_ts.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -346,6 +350,8 @@ from(bucket: "{bucket}")
   |> range(start: {start}, stop: {stop})
   |> filter(fn: (r) => r._measurement == "readings" and r.sensor_id == "{sensor_id}")
   |> aggregateWindow(every: 1h, fn: mean, createEmpty: false)
+  |> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value")
+  |> sort(columns: ["_time"])
 '''
     with influx_client() as client:
         tables = client.query_api().query(flux, org=org)
