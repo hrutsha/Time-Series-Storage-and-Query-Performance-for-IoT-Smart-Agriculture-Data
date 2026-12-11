@@ -120,17 +120,8 @@ with tab_data:
 with tab_find:
     st.subheader("Research findings")
     if findings_path.exists():
-        text = findings_path.read_text(encoding="utf-8")
-        # Prefer concise sections; skip embedded giant summary dump if present
-        if "## Concise findings" in text:
-            # Show from Concise findings onward, and any preamble before Summary table
-            parts = text.split("## Summary table")
-            head = parts[0].strip()
-            rest = text.split("## Concise findings", 1)[1]
-            st.markdown(head)
-            st.markdown("## Concise findings" + rest)
-        else:
-            st.markdown(text)
+        # Render findings once (no section re-assembly that duplicated Concise findings)
+        st.markdown(findings_path.read_text(encoding="utf-8"))
     else:
         st.warning("findings.md missing")
     with st.expander("Detailed summary table"):

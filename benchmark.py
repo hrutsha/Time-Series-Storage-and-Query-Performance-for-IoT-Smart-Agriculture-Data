@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import time
 from pathlib import Path
 from typing import Any, Callable
@@ -692,49 +693,71 @@ def refresh_influx_query_trials(sizes: list[int]) -> None:
         measure_queries_influx(n_rows, trial=1)
 
 
+def stable_condition(notes: Any, metric: Any) -> str:
+    """Extract fixed experimental condition; ignore elapsed times / versions / append_rep."""
+    notes_s = "" if notes is None or (isinstance(notes, float) and pd.isna(notes)) else str(notes)
+    metric_s = "" if metric is None or (isinstance(metric, float) and pd.isna(metric)) else str(metric)
+
+    m = re.search(r"target_rate=(\d+)", notes_s)
+    if m:
+        return f"target_rate={m.group(1)}"
+
+    if notes_s.strip() in ("partitioned", "unpartitioned"):
+        return notes_s.strip()
+
+    if metric_s in ("storage_bytes_compressed", "compression_ratio"):
+        return "compressed"
+    if "uncompressed" in notes_s:
+        return "uncompressed"
+    if metric_s == "storage_bytes":
+        return "baseline_storage"
+
+    # Query table name is a fixed condition when present alone
+    if notes_s.strip() in ("readings", "readings_partitioned"):
+        return notes_s.strip()
+
+    return ""
+
+
 def summarize() -> pd.DataFrame:
     path = RAW / "trials.csv"
     df = pd.read_csv(path)
+    df = df.copy()
+    df["condition"] = [
+        stable_condition(n, m) for n, m in zip(df.get("notes", ""), df.get("metric", ""))
+    ]
     rows = []
-    group_cols = ["engine", "metric", "query", "n_rows", "notes"]
+    group_cols = ["engine", "metric", "query", "n_rows", "condition"]
     for keys, g in df.groupby(group_cols, dropna=False):
-        engine, metric, query, n_rows, notes = keys
+        engine, metric, query, n_rows, condition = keys
         vals = pd.to_numeric(g["value"], errors="coerce").dropna()
+        status = ",".join(sorted(set(g["status"].astype(str))))
+        base = {
+            "engine": engine,
+            "metric": metric,
+            "query": query if not (isinstance(query, float) and pd.isna(query)) else "",
+            "n_rows": n_rows,
+            "condition": condition,
+            "status": status,
+        }
         if vals.empty:
-            rows.append(
-                {
-                    "engine": engine,
-                    "metric": metric,
-                    "query": query,
-                    "n_rows": n_rows,
-                    "notes": notes,
-                    "n": 0,
-                    "mean": "",
-                    "median": "",
-                    "stdev": "",
-                    "min": "",
-                    "max": "",
-                    "status": ",".join(sorted(set(g["status"].astype(str)))),
-                }
-            )
+            rows.append({**base, "n": 0, "mean": "", "median": "", "stdev": "", "min": "", "max": ""})
             continue
         rows.append(
             {
-                "engine": engine,
-                "metric": metric,
-                "query": query,
-                "n_rows": n_rows,
-                "notes": notes,
-                "n": len(vals),
+                **base,
+                "n": int(len(vals)),
                 "mean": float(vals.mean()),
                 "median": float(vals.median()),
                 "stdev": float(vals.std(ddof=1)) if len(vals) > 1 else 0.0,
                 "min": float(vals.min()),
                 "max": float(vals.max()),
-                "status": ",".join(sorted(set(g["status"].astype(str)))),
             }
         )
     summary = pd.DataFrame(rows)
+    # Stable column order
+    cols = ["engine", "metric", "query", "n_rows", "condition", "n", "mean", "median", "stdev", "min", "max", "status"]
+    summary = summary[[c for c in cols if c in summary.columns]]
     summary.to_csv(RESULTS / "summary.csv", index=False)
     return summary
 
@@ -816,12 +839,13 @@ def make_charts(summary: pd.DataFrame) -> None:
     if not sub.empty:
         queries = ["time_range", "latest", "hourly_avg"]
         variants = ["unpartitioned", "partitioned"]
+        cond_col = "condition" if "condition" in sub.columns else "notes"
         x = range(len(queries))
         width = 0.35
         for i, var in enumerate(variants):
             vals = []
             for q in queries:
-                row = sub[(sub["query"] == q) & (sub["notes"] == var)]
+                row = sub[(sub["query"] == q) & (sub[cond_col] == var)]
                 vals.append(float(row["median"].iloc[0]) * 1000.0 if not row.empty else 0.0)
             positions = [xi + (i - 0.5) * width for xi in x]
             ax.bar(positions, vals, width=width, label=var, color="#336791" if i == 0 else "#5B9BD5")
@@ -863,6 +887,7 @@ def write_findings(summary: pd.DataFrame) -> None:
             s = s[s["query"] == query]
         if s.empty:
             return None
+        # Prefer single aggregated row; if multiple conditions, take first numeric median
         v = pd.to_numeric(s["median"], errors="coerce").dropna()
         return float(v.iloc[0]) if not v.empty else None
 
@@ -905,8 +930,9 @@ def write_findings(summary: pd.DataFrame) -> None:
     if cr is not None:
         lines.append(f"- TimescaleDB compression ratio @ {nmax:,}: **{cr:.3f}×** (uncompressed/compressed hypertable_size).")
     # Partitioning
-    pu = summary[(summary["metric"] == "partition_query_latency_s") & (summary["notes"] == "unpartitioned")]
-    pp = summary[(summary["metric"] == "partition_query_latency_s") & (summary["notes"] == "partitioned")]
+    cond_col = "condition" if "condition" in summary.columns else "notes"
+    pu = summary[(summary["metric"] == "partition_query_latency_s") & (summary[cond_col] == "unpartitioned")]
+    pp = summary[(summary["metric"] == "partition_query_latency_s") & (summary[cond_col] == "partitioned")]
     if not pu.empty and not pp.empty:
         lines.append(
             "- PostgreSQL partitioning @ 100k: query latencies for partitioned vs unpartitioned were both "
@@ -944,9 +970,21 @@ def main() -> None:
         action="store_true",
         help="Append ingest reps 2–3, refresh Influx queries, regen summary/charts (keeps prior trials)",
     )
+    parser.add_argument(
+        "--regen-summary",
+        action="store_true",
+        help="Regenerate summary.csv, charts, and findings.md from existing raw trials (no new experiments)",
+    )
     parser.add_argument("--sizes", nargs="*", type=int, default=[1_000, 10_000, 100_000])
     args = parser.parse_args()
     ensure_dirs()
+
+    if args.regen_summary:
+        summary = summarize()
+        make_charts(summary)
+        write_findings(summary)
+        print("Regenerated summary/charts/findings from existing raw trials.")
+        return
 
     if args.refine:
         verify_cross_engine(1_000)

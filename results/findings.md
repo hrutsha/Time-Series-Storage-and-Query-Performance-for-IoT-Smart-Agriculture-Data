@@ -5,9 +5,9 @@ Numbers below are **measured** medians unless noted. Assumptions are labeled sep
 
 ## Concise findings
 
-- Unthrottled ingest @ 100,000 rows — **postgres**: 66,548 rows/s (median).
-- Unthrottled ingest @ 100,000 rows — **timescaledb**: 10,712 rows/s (median).
-- Unthrottled ingest @ 100,000 rows — **influxdb**: 66,080 rows/s (median).
+- Unthrottled ingest @ 100,000 rows — **postgres**: 52,018 rows/s (median).
+- Unthrottled ingest @ 100,000 rows — **timescaledb**: 10,708 rows/s (median).
+- Unthrottled ingest @ 100,000 rows — **influxdb**: 63,982 rows/s (median).
 - Query `time_range` @ 100,000 rows (median): postgres 0.88 ms; timescaledb 1.49 ms; influxdb 18.96 ms.
 - Query `latest` @ 100,000 rows (median): postgres 0.52 ms; timescaledb 2.25 ms; influxdb 6.55 ms.
 - Query `hourly_avg` @ 100,000 rows (median): postgres 0.76 ms; timescaledb 1.45 ms; influxdb 7.92 ms.

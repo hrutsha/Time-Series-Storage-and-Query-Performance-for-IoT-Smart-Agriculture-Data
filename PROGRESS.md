@@ -3,37 +3,23 @@
 ## Current Status Overview
 | Task | Status |
 |------|--------|
-| R1. Dashboard improvements | COMPLETED |
-| R2. Research accuracy (ingest×3, equivalence, charts) | COMPLETED |
-| R3. Documentation corrections | COMPLETED |
-| R4. Final verification + Streamlit :8501 | COMPLETED |
-| R5. Git checkpoint | COMPLETED |
-| Academic deliverables (proposal/papers/report) | PENDING (student) |
+| Summary aggregation audit fix | COMPLETED |
+| Regen summary/charts/findings (no re-run) | COMPLETED |
+| Smoke + dashboard verify | COMPLETED |
+| Git checkpoint | COMPLETED |
+| Academic deliverables | PENDING (student) |
 
 ## History
 
-### 2026-12-12 — Original technical implementation
-- COMPLETED: three DBs, datasets, schemas, full benchmark, docs, smoke.
-- Note: earlier mistaken date label “2026-05-12” corrected to **2026-12-12**.
+### 2026-12-12 — Summary aggregation fix
+- **Bug:** `summarize()` grouped by raw `notes`, which included variable `elapsed_s=...` / `append_rep`, so each ingest rep became its own summary row with `n=1`.
+- **Fix:** Group by stable conditions only via `stable_condition()`: `engine`, `metric`, `query`, `n_rows`, plus fixed keys (`target_rate`, `partitioned`/`unpartitioned`, compression/storage state, table name). Ignore elapsed/version/append_rep text.
+- **Command:** `python benchmark.py --regen-summary` (raw `trials.csv` preserved; no new experiments).
+- **Verified:** unthrottled ingest `n=3` for all 3 engines × 3 sizes; manual mean/median match raw for postgres 1k; paced still split by `target_rate`; partition queries `n=3` per mode.
+- **Ingest methodology check:** each ingest rep calls `setup_postgres` / `setup_timescale` / `setup_influx` first (schema recreate / measurement delete) — fresh insert, not overwrite of duplicates. No re-run required.
+- **Dashboard:** Findings tab previously re-assembled markdown and duplicated “Concise findings”; now renders `findings.md` once.
+- **Tests:** `smoke_test.py` PASSED; Streamlit http://127.0.0.1:8501 → HTTP 200.
+- Charts + `findings.md` regenerated; ingest medians now correctly use all 3 reps (e.g. PG 100k median 52,018 rows/s).
 
-### 2026-12-12 — Refinement: dashboard
-- COMPLETED: `app.py` — KPI cards, 4 tabs, 2-col charts, storage-scope note, no duplicated findings table dump.
-- Files: `app.py`
-
-### 2026-12-12 — Refinement: research accuracy
-- COMPLETED
-- Backups retained: `results/raw/trials_backup_pre_refine.csv`, `summary_backup_pre_refine.csv`, `findings_backup_pre_refine.md`
-- Influx latest/hourly Flux pivoted for SQL-comparable row shape (`database.py`, `sql/influx_schema.md`)
-- Cross-engine verify: `tr=50 hr=17`; latest temp match 24.6747 across engines
-- Command: `python benchmark.py --refine`
-  - Appended ingest_unthrottled reps 2–3 for all engines×sizes (now **3 reps each**)
-  - Refreshed Influx `query_latency_s` only (prior non-Influx trials kept)
-  - Regenerated `summary.csv`, charts, `findings.md`
-- Evidence: **154** trial rows; compression ratios retained (1.87 / 1.68 / 1.66); partition storage retained
-- `smoke_test.py` → **PASSED**
-
-### 2026-12-12 — Documentation
-- COMPLETED: methodology storage scopes (`hypertable_size` for Timescale); README Windows commands; schema note; findings without giant embedded table.
-
-### 2026-12-12 — Final verification
-- COMPLETED: DB connections OK; smoke PASSED; charts present; Streamlit http://127.0.0.1:8501 → **HTTP 200** (left running).
+### Prior work
+- See earlier commits `770d44b` (refine), `0bb673e` (initial results). Progress dates are 2026-12-12.
