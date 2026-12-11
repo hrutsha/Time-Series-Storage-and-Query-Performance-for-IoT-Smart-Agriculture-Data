@@ -18,4 +18,4 @@ Summary aggregation audit: fixed grouping; regenerated summary/charts/findings f
 Use corrected `results/summary.csv` / `findings.md` for the report. Demo at http://localhost:8501.
 
 ## Latest local Git checkpoint
-See `git log -1` after this audit commit.
+- `e7725af` — Fix summary aggregation so ingest repetitions share stable condition keys.
