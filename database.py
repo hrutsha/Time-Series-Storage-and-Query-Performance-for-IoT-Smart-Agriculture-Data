@@ -357,8 +357,64 @@ from(bucket: "{bucket}")
 
 
 def pg_relation_size_bytes(conn: psycopg.Connection, relation: str) -> int:
+    """Total bytes for a table, including indexes.
+
+    For partitioned tables, sums all partitions (parent alone is typically empty).
+    For Timescale hypertables, prefers hypertable_size() which includes chunks.
+    """
     with conn.cursor() as cur:
-        cur.execute("SELECT pg_total_relation_size(%s)", (relation,))
+        cur.execute(
+            """
+            SELECT c.relkind, c.oid
+            FROM pg_class c
+            JOIN pg_namespace n ON n.oid = c.relnamespace
+            WHERE c.relname = %s AND n.nspname = current_schema()
+            """,
+            (relation,),
+        )
+        row = cur.fetchone()
+        if not row:
+            cur.execute("SELECT pg_total_relation_size(%s::regclass)", (relation,))
+            return int(cur.fetchone()[0])
+        relkind, oid = row[0], row[1]
+
+        # Timescale hypertable
+        cur.execute(
+            """
+            SELECT EXISTS (
+                SELECT 1 FROM pg_extension WHERE extname = 'timescaledb'
+            )
+            """
+        )
+        has_ts = bool(cur.fetchone()[0])
+        if has_ts:
+            cur.execute(
+                """
+                SELECT EXISTS (
+                    SELECT 1 FROM timescaledb_information.hypertables
+                    WHERE hypertable_name = %s
+                )
+                """,
+                (relation,),
+            )
+            if cur.fetchone()[0]:
+                cur.execute("SELECT hypertable_size(%s::regclass)", (relation,))
+                val = cur.fetchone()[0]
+                return int(val) if val is not None else 0
+
+        # Native partitioned table: sum children
+        if relkind == "p":
+            cur.execute(
+                """
+                SELECT COALESCE(SUM(pg_total_relation_size(i.inhrelid)), 0)
+                FROM pg_inherits i
+                WHERE i.inhparent = %s
+                """,
+                (oid,),
+            )
+            return int(cur.fetchone()[0])
+
+        cur.execute("SELECT pg_total_relation_size(%s::regclass)", (relation,))
         return int(cur.fetchone()[0])
 
 

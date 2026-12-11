@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import statistics
 import time
 from pathlib import Path
 from typing import Any, Callable
@@ -214,7 +213,7 @@ def run_ingestion_and_queries(n_rows: int, trial: int = 1) -> None:
             "result_rows": n_rows,
             "unit": "bytes",
             "status": "ok",
-            "notes": "pg_total_relation_size(readings) includes indexes; excludes WAL",
+            "notes": "pg_total_relation_size(readings) tables+indexes; excludes WAL",
         }
     )
 
@@ -254,7 +253,7 @@ def run_ingestion_and_queries(n_rows: int, trial: int = 1) -> None:
             "result_rows": n_rows,
             "unit": "bytes",
             "status": "ok",
-            "notes": "uncompressed; pg_total_relation_size(readings)",
+            "notes": "uncompressed; hypertable_size(readings) includes chunks+indexes",
         }
     )
 

@@ -1,29 +1,31 @@
 # AgroTimeDB — Handover
 
 ## Last verified task
-Smoke test passed with all three engines healthy; schemas applied; synthetic datasets generated.
+All mandatory **technical** requirements verified: three DBs, synthetic data, schemas/queries, full benchmark with real CSV/charts, Streamlit dashboard, smoke test, docs/README, local Git checkpoints.
 
 ## Current state
-- DBs running via `compose.yaml` (named volumes; localhost ports).
-- Python venv at `.venv` with pinned requirements installed.
-- Core code ready: generate_dataset.py, database.py, benchmark.py, app.py, smoke_test.py.
-- Docs/README present; dashboard code present but not yet verified against full results.
+- Containers: `agro_postgres`, `agro_timescaledb`, `agro_influxdb` (compose up).
+- Venv: `.venv` with `requirements.txt`.
+- Results: `results/summary.csv`, `results/raw/trials.csv`, `results/chart_*.png`, `results/findings.md`.
+- Git: local repo on `master` (no public push).
 
-## Remaining work
-1. Run `python benchmark.py --full` and confirm real CSV/charts/findings.
-2. Verify Streamlit starts (`streamlit run app.py`).
-3. Re-run smoke after results exist; commit verified milestone.
-4. Academic follow-up (student): proposal, 10–20 papers, final report, slides, public repo.
+## Remaining work (academic / student)
+1. Two-page proposal (problem, RQ, 10–20 related papers, planned experiments) — literature must be verified by student; do not invent citations.
+2. Conference-style final report + slides using technical evidence in `results/` and `docs/`.
+3. Live demo (compose up → benchmark already done → `streamlit run app.py`).
+4. Open/public repository submission only with explicit authorization (not done).
 
 ## Blockers
-None.
+None for technical scope.
 
-## Exact next action
+## Exact next action (for student)
 ```powershell
 cd D:\AgroTimeDB
 .\.venv\Scripts\Activate.ps1
-python benchmark.py --full
+docker compose --env-file .env ps
+streamlit run app.py
 ```
+Then draft proposal/report from `docs/` + `results/findings.md` with real paper search.
 
 ## Latest local Git checkpoint
-Pending (about to commit infra+code milestone before/after full benchmark).
+See `git log -1` after final results commit (message: complete technical milestone with real benchmarks).

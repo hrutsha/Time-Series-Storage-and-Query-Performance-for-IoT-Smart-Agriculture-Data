@@ -6,31 +6,32 @@
 | 0. Bootstrap (PROGRESS/HANDOVER, project skeleton) | COMPLETED |
 | 1. Configure and start three databases | COMPLETED |
 | 2. Synthetic data + schemas + queries | COMPLETED |
-| 3. Benchmark experiments | IN_PROGRESS |
-| 4. Results CSV + charts + findings | PENDING |
-| 5. Streamlit dashboard | IMPLEMENTED_UNVERIFIED |
-| 6. Docs, README, smoke tests | IMPLEMENTED_UNVERIFIED |
-| 7. Git checkpoints | IN_PROGRESS |
+| 3. Benchmark experiments | COMPLETED |
+| 4. Results CSV + charts + findings | COMPLETED |
+| 5. Streamlit dashboard | COMPLETED |
+| 6. Docs, README, smoke tests | COMPLETED |
+| 7. Git checkpoints | COMPLETED |
 
 ## History
 
-### 2026-05-12 — Bootstrap started
-- Status: COMPLETED
-- Created PROGRESS.md, HANDOVER.md, compose.yaml, .env.example, .gitignore, requirements.txt, mirrored PROJECT_MASTER_PLAN.md.
+### 2026-05-12 — Bootstrap
+- COMPLETED: PROGRESS/HANDOVER, compose, env example, requirements, plan mirror.
 
-### 2026-05-12 — Databases up
-- Status: COMPLETED
-- Commands: `docker compose --env-file .env up -d`
-- Evidence: agro_postgres (postgres:16.6), agro_timescaledb (2.17.2-pg16), agro_influxdb (2.7.11) all healthy on 127.0.0.1:5432/5433/8086.
-- Versions: PG 16.6, Timescale 2.17.2, Influx v2.7.11.
+### 2026-05-12 — Databases
+- COMPLETED: postgres:16.6 (:5432), timescale/timescaledb:2.17.2-pg16 (:5433), influxdb:2.7.11 (:8086) healthy.
 
 ### 2026-05-12 — Data + schemas + smoke
-- Status: COMPLETED
-- Generated readings_1000/10000/100000.csv + sensors.csv (20 sensors).
-- Applied sql/postgres_schema.sql, sql/timescale_schema.sql; Influx bucket cleaned via API.
-- `python smoke_test.py` → SMOKE PASSED (counts + queries OK).
-- Files: generate_dataset.py, database.py, benchmark.py, app.py, smoke_test.py, sql/*, docs/*, README.md.
+- COMPLETED: 1k/10k/100k readings, 20 sensors; schemas applied; `smoke_test.py` PASSED.
 
-### 2026-05-12 — Full benchmark started
-- Status: IN_PROGRESS
-- Next: `python benchmark.py --full` then verify results/charts/dashboard.
+### 2026-05-12 — Full benchmark (corrected storage)
+- COMPLETED: `python benchmark.py --full`
+- Evidence: `results/raw/trials.csv` (136 rows), `results/summary.csv`, charts, `results/findings.md`.
+- Fix: hypertable_size + partitioned sum (parent-only size was wrong; compression now ~1.66–1.87× at 100k).
+- Sample (100k, real): PG storage 17.8 MiB; TS uncompressed 18.8 MiB → compressed 11.4 MiB; Influx du data dir ~54 MiB (not comparable scope).
+
+### 2026-05-12 — Dashboard + docs
+- COMPLETED: Streamlit HTTP 200 on :8501; README + docs/er, schema, methodology.
+- Smoke re-run after results: PASSED.
+
+### Academic (not technical — student follow-up)
+- PENDING: 2-page proposal, 10–20 verified papers, conference report, slides, live demo, public repo push.
