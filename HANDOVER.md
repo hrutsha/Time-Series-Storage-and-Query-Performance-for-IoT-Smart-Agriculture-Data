@@ -28,4 +28,5 @@ streamlit run app.py
 Then draft proposal/report from `docs/` + `results/findings.md` with real paper search.
 
 ## Latest local Git checkpoint
-See `git log -1` after final results commit (message: complete technical milestone with real benchmarks).
+- `0bb673e` — Complete technical milestone with real benchmark results and dashboard.
+- Prior: `516990b` — Initial verified milestone (compose/schemas/smoke).
