@@ -1,20 +1,17 @@
 # Handover — Time-Series Storage and Query Performance for IoT Smart Agriculture Data
 
 ## Last verified task
-Local Git author updated; unnecessary former-name wording cleaned from current docs. **Commit/push not done.**
+Updated final research report verified; README/docs cleanup prepared for commit.
 
 ## Current state
-- Official title in README, dashboard, and active docs.
+- Report: `docs/final_report.pdf` (official title + current GitHub URL; no AgroTimeDB branding).
 - Remote: `https://github.com/hrutsha/Time-Series-Storage-and-Query-Performance-for-IoT-Smart-Agriculture-Data.git`
-- Local Git author: **HR Utsha** `<hrutshaahmed@gmail.com>` (repository-local).
-- Evidence: 154 ok trials; Docker volumes/DB names retained.
-- Optional local folder rename: `docs/branding_and_migration.md`.
+- Evidence: 154 ok trials; 8 archive hashes unchanged.
+- README links only the final research report (no demo-video placeholder).
 
-## Remaining
-1. Approve commit of rebrand + author/doc cleanup.
-2. Rebuild `docs/final_report.pdf` from editable source (`docs/report_rebrand_notes.md`).
-3. Add `docs/demo_backup.mp4`.
-4. Optionally rename the local Windows project folder.
+## Remaining (optional / external)
+- Live class demo / presentation recording (not stored in this repository).
+- Optional local folder rename (`docs/branding_and_migration.md`).
 
 ## Exact next action
-Review status, then approve commit/push if satisfied.
+Commit and push documentation + updated PDF after final pre-commit checks.

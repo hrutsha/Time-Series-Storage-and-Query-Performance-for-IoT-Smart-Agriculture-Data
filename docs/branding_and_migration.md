@@ -39,6 +39,6 @@ cd D:\Time-Series-Storage-and-Query-Performance-for-IoT-Smart-Agriculture-Data
 
 Re-open the project from the new path. Git history is unaffected. Update any Cursor/IDE workspace shortcuts.
 
-## Final report PDF
+## Final research report
 
-`docs/final_report.pdf` still contains the former name and old GitHub URL in a few places. Editable LaTeX/Word source is not in this repository; regenerate the PDF from source when available (see rebrand summary).
+Current file: `docs/final_report.pdf` (official project title and current GitHub repository URL).

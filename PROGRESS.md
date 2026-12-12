@@ -4,22 +4,19 @@
 | Task | Status |
 |------|--------|
 | Technical implementation + refinements | COMPLETED |
-| Academic submission finalize commit | COMPLETED (`3752629`) |
-| GitHub remote + local rebrand (working tree) | IN_PROGRESS (awaiting commit approval) |
-| Local Git author → HR Utsha | COMPLETED |
-| Demo video | PENDING |
-| Final report PDF text updates | PENDING (editable source missing) |
+| GitHub remote + branding | COMPLETED |
+| Final research report (`docs/final_report.pdf`) | COMPLETED |
+| README / docs cleanup for report | IN_PROGRESS |
+| Demo / presentation video | Not included in repository (not marked complete) |
 
 ## History
 
-### 2026-12-12 — Local author + doc cleanup
-- Local `user.name` / `user.email` set to match global: HR Utsha / hrutshaahmed@gmail.com (this repo only).
-- Removed unnecessary former-name callouts from current README/plans; migration details remain in `docs/branding_and_migration.md`.
-- Experimental archives and Docker identifiers unchanged.
+### 2026-12-12 — Final research report replacement
+- Verified updated `docs/final_report.pdf`: official title present; AgroTimeDB absent; GitHub URL present (line-wrapped in PDF text); 154 measurements; figures 1–7; tables I–X; references [1]–[12].
+- Key 100k results match archived `results/summary.csv`.
+- README section renamed to “Final Research Report”; demo-video pending line removed from README.
+- Removing obsolete `docs/report_rebrand_notes.md`.
+- Evidence SHA-256 hashes unchanged (8 files); 154/154 ok trials.
 
-### 2026-12-12 — Rebrand working tree
-- Origin remote: `https://github.com/hrutsha/Time-Series-Storage-and-Query-Performance-for-IoT-Smart-Agriculture-Data.git`
-- User-facing title/URLs updated; evidence hashes unchanged.
-
-### 2026-12-12 — Finalize repository for academic submission
-- Commit `3752629` on `main`.
+### 2026-12-12 — Branding commit
+- `172e156` — Update project branding and repository references.

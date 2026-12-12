@@ -191,10 +191,9 @@ Median values from `results/summary.csv` (154 successful raw records). Query lat
 - Unequal storage measurement boundaries.
 - At most three timed repetitions for core conditions; some paced/storage metrics are single observations.
 
-## Final report and demo
+## Final Research Report
 
-- **Final report:** [docs/final_report.pdf](docs/final_report.pdf)
-- **Demo video:** pending (`docs/demo_backup.mp4` not yet provided)
+- [docs/final_report.pdf](docs/final_report.pdf)
 
 ## License / submission note
 
