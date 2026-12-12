@@ -1,4 +1,4 @@
-# AgroTimeDB
+# Time-Series Storage and Query Performance for IoT Smart Agriculture Data
 
 Comparative benchmark of **PostgreSQL**, **TimescaleDB**, and **InfluxDB** for IoT smart-agriculture time-series data.
 
@@ -12,7 +12,7 @@ Comparative benchmark of **PostgreSQL**, **TimescaleDB**, and **InfluxDB** for I
 | Department | Computer Science and Engineering |
 | Team | 7 |
 | Supervisor | MD. Hasanuzzaman Dipu (Assistant Professor) |
-| Repository | https://github.com/hrutsha/AgroTimeDB |
+| Repository | https://github.com/hrutsha/Time-Series-Storage-and-Query-Performance-for-IoT-Smart-Agriculture-Data |
 
 ### Team members
 
@@ -23,7 +23,7 @@ Comparative benchmark of **PostgreSQL**, **TimescaleDB**, and **InfluxDB** for I
 
 ## Overview
 
-AgroTimeDB is a Python + Docker academic platform that ingests identical synthetic sensor readings into three engines and measures ingestion throughput, query latency, storage size (with documented scope differences), TimescaleDB compression, and PostgreSQL partitioning. Results are archived under `results/` and visualized with a minimal Streamlit dashboard.
+This project is a Python + Docker academic platform that ingests identical synthetic sensor readings into three engines and measures ingestion throughput, query latency, storage size (with documented scope differences), TimescaleDB compression, and PostgreSQL partitioning. Results are archived under `results/` and visualized with a minimal Streamlit dashboard.
 
 ## Research objectives
 
@@ -56,7 +56,7 @@ Streamlit app.py (reads archived files; does not live-benchmark)
 ## Repository structure
 
 ```text
-AgroTimeDB/
+Time-Series-Storage-and-Query-Performance-for-IoT-Smart-Agriculture-Data/
 ├── data/                 # sensors.csv; readings_*.csv generated locally
 ├── src/                  # implementation package (database helpers)
 ├── sql/                  # PostgreSQL, TimescaleDB, Influx schema notes
@@ -75,7 +75,7 @@ AgroTimeDB/
 ├── smoke_test.py
 ├── generate_dataset.py
 ├── database.py           # thin import shim → src.database
-├── compose.yaml          # Docker Compose (project file name)
+├── compose.yaml          # Docker Compose (legacy agro_* resource names retained)
 ├── requirements.txt
 ├── .env.example
 └── README.md
@@ -90,8 +90,8 @@ AgroTimeDB/
 ## Installation (Windows PowerShell)
 
 ```powershell
-git clone https://github.com/hrutsha/AgroTimeDB.git
-cd AgroTimeDB
+git clone https://github.com/hrutsha/Time-Series-Storage-and-Query-Performance-for-IoT-Smart-Agriculture-Data.git
+cd Time-Series-Storage-and-Query-Performance-for-IoT-Smart-Agriculture-Data
 copy .env.example .env
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -99,6 +99,8 @@ pip install -r requirements.txt
 ```
 
 Edit `.env` for local credentials if needed. **Never commit `.env`.**
+
+> Persistent Docker resource names (`agro_*` containers/volumes, database `agrotimedb`) are unchanged so existing volumes keep working. Optional folder rename and identifier migration notes: `docs/branding_and_migration.md`.
 
 ## Start databases
 

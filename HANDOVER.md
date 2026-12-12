@@ -1,28 +1,20 @@
-# AgroTimeDB — Handover
+# Handover — Time-Series Storage and Query Performance for IoT Smart Agriculture Data
 
 ## Last verified task
-Submission preparation (structure, README, security, evidence integrity). **Not committed/pushed** until user approval.
+Local Git author updated; unnecessary former-name wording cleaned from current docs. **Commit/push not done.**
 
 ## Current state
-- Remote: `https://github.com/hrutsha/AgroTimeDB.git` (`main` tracking `origin/main`)
-- Evidence: 154 ok rows in `results/raw/trials.csv`; summary/charts/findings aligned with final report numbers
-- Code: `src/database.py` + root shim; entry points `app.py`, `benchmark.py`, `smoke_test.py`, `generate_dataset.py`
-- Report: `docs/final_report.pdf` (untracked until user commits)
-- Demo video: **pending**
+- Official title in README, dashboard, and active docs.
+- Remote: `https://github.com/hrutsha/Time-Series-Storage-and-Query-Performance-for-IoT-Smart-Agriculture-Data.git`
+- Local Git author: **HR Utsha** `<hrutshaahmed@gmail.com>` (repository-local).
+- Evidence: 154 ok trials; Docker volumes/DB names retained.
+- Optional local folder rename: `docs/branding_and_migration.md`.
 
-## Security notes
-- Do not commit `.env`
-- `.env.example` contains example local-dev passwords/token placeholders — rotate if exposed beyond coursework expectations
-- No `.env` file found in Git history
-
-## Remaining tasks
-1. User review of diff
-2. Approved commit message: `Finalize AgroTimeDB repository for academic submission`
-3. Push to GitHub when authorized
-4. Add `docs/demo_backup.mp4` when available
+## Remaining
+1. Approve commit of rebrand + author/doc cleanup.
+2. Rebuild `docs/final_report.pdf` from editable source (`docs/report_rebrand_notes.md`).
+3. Add `docs/demo_backup.mp4`.
+4. Optionally rename the local Windows project folder.
 
 ## Exact next action
-Review `git status` / diff, then approve commit + push.
-
-## Latest local Git checkpoint (already on remote)
-- `5d1c451` — summary-aggregation handover note (pre-submission-prep working tree)
+Review status, then approve commit/push if satisfied.

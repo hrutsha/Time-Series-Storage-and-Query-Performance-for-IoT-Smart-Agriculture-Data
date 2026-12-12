@@ -1,4 +1,4 @@
-"""Minimal Streamlit dashboard for AgroTimeDB benchmark results."""
+"""Streamlit dashboard for the IoT smart-agriculture time-series DBMS study."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -10,15 +10,19 @@ ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
 DATA = ROOT / "data"
 
+OFFICIAL_TITLE = (
+    "Time-Series Storage and Query Performance for IoT Smart Agriculture Data"
+)
+
 ENGINE_COLORS = {
     "postgres": "#336791",
     "timescaledb": "#FDB515",
     "influxdb": "#22ADF6",
 }
 
-st.set_page_config(page_title="AgroTimeDB Results", layout="wide")
-st.title("AgroTimeDB")
-st.caption("Time-series storage and query comparison — PostgreSQL · TimescaleDB · InfluxDB")
+st.set_page_config(page_title=OFFICIAL_TITLE, layout="wide")
+st.title(OFFICIAL_TITLE)
+st.caption("Comparative study — PostgreSQL · TimescaleDB · InfluxDB")
 
 summary_path = RESULTS / "summary.csv"
 raw_path = RESULTS / "raw" / "trials.csv"

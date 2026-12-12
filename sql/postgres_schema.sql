@@ -1,4 +1,4 @@
--- Plain PostgreSQL schema for AgroTimeDB
+-- Plain PostgreSQL schema (IoT smart-agriculture time-series study)
 -- Sensors + readings; indexes for time-range and latest-value queries.
 
 DROP TABLE IF EXISTS readings CASCADE;

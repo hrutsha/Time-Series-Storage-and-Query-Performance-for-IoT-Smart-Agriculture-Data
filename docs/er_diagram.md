@@ -1,4 +1,4 @@
-# ER Diagram — AgroTimeDB
+# ER Diagram — Time-Series Storage and Query Performance for IoT Smart Agriculture Data
 
 ## Mermaid source
 

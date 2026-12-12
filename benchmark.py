@@ -1,4 +1,4 @@
-"""Run AgroTimeDB research experiments and save results/charts."""
+"""Run research experiments and save results/charts for the IoT TS DBMS study."""
 from __future__ import annotations
 
 import argparse

@@ -1,3 +1,5 @@
+# Container/volume names keep historical "agro_*" prefixes so existing
+# named volumes and running environments are not broken by rebranding.
 services:
   postgres:
     image: postgres:16.6

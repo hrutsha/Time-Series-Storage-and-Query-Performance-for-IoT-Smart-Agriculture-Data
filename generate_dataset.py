@@ -66,7 +66,9 @@ def save_dataset(n_rows: int, out_dir: Path = DATA_DIR) -> tuple[Path, Path]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate synthetic AgroTimeDB dataset")
+    parser = argparse.ArgumentParser(
+        description="Generate synthetic IoT smart-agriculture sensor dataset"
+    )
     parser.add_argument("--rows", type=int, default=100_000, help="Number of reading rows")
     parser.add_argument(
         "--sizes",
