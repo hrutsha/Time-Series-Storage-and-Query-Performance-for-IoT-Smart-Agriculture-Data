@@ -1,26 +1,38 @@
+# Secrets and local env
 .env
 .venv/
 venv/
+
+# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
 .mypy_cache/
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
 .DS_Store
 Thumbs.db
+
+# Generated large datasets (reproducible via generate_dataset.py)
 data/readings_*.csv
 !data/sensors.csv
 !data/.gitkeep
-!results/*.png
-!results/summary.csv
-!results/findings.md
+
+# Keep archived experimental evidence
+!results/
+!results/**
 !results/raw/
-!results/raw/trials.csv
-!results/raw/trials_backup_pre_refine.csv
-!results/*_backup_pre_refine.*
-.idea/
-.vscode/
-*.log
+!results/raw/**
+
+# Keep academic docs including PDF (demo video when added)
+!docs/
+!docs/**
+
+# Local install / run logs
 pip_install.log
 benchmark_*.log
 streamlit_*.log

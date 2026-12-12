@@ -1,21 +1,28 @@
 # AgroTimeDB — Handover
 
 ## Last verified task
-Summary aggregation audit: fixed grouping; regenerated summary/charts/findings from raw trials; smoke + dashboard OK.
+Submission preparation (structure, README, security, evidence integrity). **Not committed/pushed** until user approval.
 
 ## Current state
-- Raw evidence unchanged: `results/raw/trials.csv` (154 rows) + pre-refine backups.
-- `summary.csv` now aggregates ingest with **n=3** per engine×size.
-- Dashboard: http://localhost:8501
-- DBs: compose services healthy.
+- Remote: `https://github.com/hrutsha/AgroTimeDB.git` (`main` tracking `origin/main`)
+- Evidence: 154 ok rows in `results/raw/trials.csv`; summary/charts/findings aligned with final report numbers
+- Code: `src/database.py` + root shim; entry points `app.py`, `benchmark.py`, `smoke_test.py`, `generate_dataset.py`
+- Report: `docs/final_report.pdf` (untracked until user commits)
+- Demo video: **pending**
 
-## Remaining / unresolved
-- High run-to-run variance on some ingest configs (e.g. postgres 100k min≈25k max≈66k rows/s) — real laptop noise; reported via stdev.
-- Storage scopes still not comparable across engines (documented).
-- Academic: proposal, papers, report, slides, public push (student).
+## Security notes
+- Do not commit `.env`
+- `.env.example` contains example local-dev passwords/token placeholders — rotate if exposed beyond coursework expectations
+- No `.env` file found in Git history
+
+## Remaining tasks
+1. User review of diff
+2. Approved commit message: `Finalize AgroTimeDB repository for academic submission`
+3. Push to GitHub when authorized
+4. Add `docs/demo_backup.mp4` when available
 
 ## Exact next action
-Use corrected `results/summary.csv` / `findings.md` for the report. Demo at http://localhost:8501.
+Review `git status` / diff, then approve commit + push.
 
-## Latest local Git checkpoint
-- `e7725af` — Fix summary aggregation so ingest repetitions share stable condition keys.
+## Latest local Git checkpoint (already on remote)
+- `5d1c451` — summary-aggregation handover note (pre-submission-prep working tree)
