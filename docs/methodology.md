@@ -43,3 +43,6 @@ How do TimescaleDB, InfluxDB, and plain PostgreSQL compare in storage size and r
 
 ## Reproduction
 See root `README.md` (Windows PowerShell commands).
+
+## Academic integrity note
+Development used Cursor (AI-assisted coding) under team supervision. Experimental numbers are from archived benchmark runs in `results/` (154 successful measurements); they were not fabricated. The final research report is `docs/final_report.pdf`.

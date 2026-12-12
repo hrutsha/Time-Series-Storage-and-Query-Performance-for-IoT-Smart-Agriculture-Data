@@ -100,7 +100,7 @@ pip install -r requirements.txt
 
 Edit `.env` for local credentials if needed. **Never commit `.env`.**
 
-> Persistent Docker resource names (`agro_*` containers/volumes, database `agrotimedb`) are unchanged so existing volumes keep working. Optional folder rename and identifier migration notes: `docs/branding_and_migration.md`.
+> Persistent Docker resource names (`agro_*` containers/volumes, database `agrotimedb`, Influx org `agrotime`) are retained so existing named volumes and databases keep working. Do not run `docker compose down -v` unless you intentionally delete those volumes.
 
 ## Start databases
 
