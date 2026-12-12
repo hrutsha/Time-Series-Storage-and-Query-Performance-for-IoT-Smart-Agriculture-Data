@@ -67,6 +67,7 @@ Time-Series-Storage-and-Query-Performance-for-IoT-Smart-Agriculture-Data/
 │   └── chart_*.png
 ├── docs/
 │   ├── final_report.pdf
+│   ├── assignment.pdf
 │   ├── er_diagram.md
 │   ├── schema_and_normalization.md
 │   └── methodology.md
@@ -191,9 +192,10 @@ Median values from `results/summary.csv` (154 successful raw records). Query lat
 - Unequal storage measurement boundaries.
 - At most three timed repetitions for core conditions; some paced/storage metrics are single observations.
 
-## Final Research Report
+## Final Research Report and Assignment
 
-- [docs/final_report.pdf](docs/final_report.pdf)
+- [Research Report (PDF)](docs/final_report.pdf)
+- [Course Assignment (PDF)](docs/assignment.pdf)
 
 ## License / submission note
 
